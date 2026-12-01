@@ -561,6 +561,7 @@
           <div class="adjust-toolbar" id="adjust-toolbar">
             <button class="btn btn-outline btn-sm" id="toggle-discount-btn" type="button">+ Discount</button>
             <button class="btn btn-outline btn-sm" id="toggle-tax-btn" type="button">+ Tax</button>
+            <button class="btn btn-outline btn-sm" id="toggle-advance-btn" type="button">+ Advance Payment</button>
           </div>
           <div class="totals-block" id="totals-block"></div>
         </div>
@@ -905,6 +906,8 @@ let itemIdSeq = 0;
 // Adjustments: discount + tax. type "pct" or "amt". null = hidden.
 let discount  = null;   // { type: "pct"|"amt", value: number }
 let tax       = null;   // { type: "pct"|"amt", value: number, label: string }
+// Advance payments already received — deducted from the grand total. [{ label, amount, date }]
+let advances  = [];
 
 function newItemId() { return ++itemIdSeq; }
 
@@ -953,6 +956,11 @@ function taxAmount() {
 }
 
 function grandTotal() { return taxableBase() + taxAmount(); }
+
+function advanceTotal() { return advances.reduce((s, a) => s + (parseFloat(a.amount) || 0), 0); }
+// Amount still payable once advance payments are deducted from the grand total.
+function balanceDue() { return grandTotal() - advanceTotal(); }
+function hasAdvances() { return advances.some(a => (parseFloat(a.amount) || 0) > 0); }
 
 // True when at least one line item counts toward the total — false when
 // every item is marked "not in total" (e.g. all rows are alternative options).
@@ -1023,6 +1031,14 @@ function buildDocModel() {
     summaryRows.push({ label: base, value: taxAmount(), strong: false });
   }
 
+  // Advance payments received — listed under the total, then the balance still due.
+  const advanceRows = showTotal && hasAdvances()
+    ? advances.filter(a => (parseFloat(a.amount) || 0) > 0).map(a => ({
+        label: (a.label || "Advance payment") + (a.date ? ` (${formatDate(a.date)})` : ""),
+        value: -(parseFloat(a.amount) || 0),
+      }))
+    : [];
+
   return {
     showTotal,
     isBill,
@@ -1055,6 +1071,8 @@ function buildDocModel() {
       : null),
     summaryRows,
     grandTotal: grandTotal(),
+    advanceRows,
+    balanceDue: balanceDue(),
     sigAuth: window["sig-authorized_data"] || null,
     sigRecv: window["sig-received_data"] || null,
   };
@@ -1330,12 +1348,36 @@ function renderTotals() {
     `);
   }
 
+  const totalLabel = docType === "bill" ? "Total Due" : "Total";
   rows.push(`
     <div class="total-row grand">
-      <span>${docType === "bill" ? "Total Due" : "Total"}</span>
+      <span>${totalLabel}</span>
       <span>LKR ${fmt(grandTotal())}</span>
     </div>
   `);
+
+  advances.forEach((a, i) => {
+    rows.push(`
+      <div class="total-row">
+        <span>Advance</span>
+        <span style="display:flex;gap:0.3rem;align-items:center;font-family:inherit">
+          <input type="text" class="adj-input" id="adv-label-${i}" data-advlabel="${i}" value="${escHtml(a.label)}" placeholder="Advance payment" style="width:130px;text-align:left">
+          <input type="date" class="adj-input" id="adv-date-${i}" data-advdate="${i}" value="${escHtml(a.date || "")}" style="width:128px;text-align:left" title="Date received (optional)">
+          <input type="number" class="adj-input" id="adv-amount-${i}" data-advamt="${i}" value="${escHtml(a.amount)}" min="0" step="0.01" placeholder="0" style="width:96px">
+          <button class="remove-btn" data-advremove="${i}" title="Remove advance payment" type="button">✕</button>
+        </span>
+      </div>
+    `);
+  });
+  if (hasAdvances()) {
+    rows.push(`<div class="total-row"><span>− Advance paid</span><span>LKR ${fmt(advanceTotal())}</span></div>`);
+    rows.push(`
+      <div class="total-row grand">
+        <span>Balance Due</span>
+        <span>LKR ${fmt(balanceDue())}</span>
+      </div>
+    `);
+  }
 
   block.innerHTML = rows.join("");
   bindAdjustInputs();
@@ -1358,6 +1400,15 @@ function bindAdjustInputs() {
   if (tt) tt.addEventListener("change", () => { tax.type = tt.value; renderTotals(); });
   if (tl) tl.addEventListener("input", () => { tax.label = tl.value; });
   if (tr) tr.addEventListener("click", () => { tax = null; renderTotals(); updateExportLabel(); });
+
+  document.querySelectorAll("[data-advlabel]").forEach(el =>
+    el.addEventListener("input", () => { advances[+el.dataset.advlabel].label = el.value; }));
+  document.querySelectorAll("[data-advdate]").forEach(el =>
+    el.addEventListener("input", () => { advances[+el.dataset.advdate].date = el.value; }));
+  document.querySelectorAll("[data-advamt]").forEach(el =>
+    el.addEventListener("input", () => { advances[+el.dataset.advamt].amount = el.value; refreshTotalsSoft(); }));
+  document.querySelectorAll("[data-advremove]").forEach(el =>
+    el.addEventListener("click", () => { advances.splice(+el.dataset.advremove, 1); renderTotals(); updateExportLabel(); }));
 }
 
 // Update only the computed amounts without re-rendering inputs (keeps focus).
@@ -1401,7 +1452,9 @@ function updateExportLabel() {
   const typeLabel = docType === "bill" ? "Bill / Invoice" : "Quotation";
   const ref = m.ref || "—";
   const buyer = m.buyer || "—";
-  const totalPart = hasTotaledItems() ? ` · LKR ${fmt(grandTotal())}` : "";
+  const totalPart = hasTotaledItems()
+    ? (hasAdvances() ? ` · LKR ${fmt(grandTotal())} (balance LKR ${fmt(balanceDue())})` : ` · LKR ${fmt(grandTotal())}`)
+    : "";
   label.innerHTML = `<strong>${escHtml(typeLabel)}</strong> · Ref: ${escHtml(ref)} · ${escHtml(buyer)} · ${lineItems.length} item(s)${totalPart}`;
 }
 
@@ -1577,7 +1630,25 @@ async function exportPDF() {
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(255, 255, 255);
     doc.text(M.totalLabel, W - margin - 38, y + 7.2, { align: "right" });
     doc.text(`Rs. ${fmt(M.grandTotal)}`, W - margin - 1, y + 7.2, { align: "right" });
-    y += 17;
+    y += 11;
+
+    // Advance payments received, then the balance still due.
+    if (M.advanceRows.length) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(51, 65, 85);
+      M.advanceRows.forEach(r => {
+        y += 6;
+        doc.text(r.label, W - margin - 40, y, { align: "right" });
+        doc.text(`Rs. ${fmt(r.value)}`, W - margin - 1, y, { align: "right" });
+      });
+      y += 4;
+      doc.setFillColor(11, 98, 96);
+      doc.rect(margin, y, W - margin * 2, 11, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(255, 255, 255);
+      doc.text("Balance Due", W - margin - 38, y + 7.2, { align: "right" });
+      doc.text(`Rs. ${fmt(M.balanceDue)}`, W - margin - 1, y + 7.2, { align: "right" });
+      y += 11;
+    }
+    y += 6;
   }
 
   // ── Payment details ──
@@ -1634,7 +1705,7 @@ async function exportPDF() {
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(191, 225, 224);
   doc.text("Colombo: 966/5, 35th Lane, Pothuarawa Road, Malabe, Sri Lanka", W / 2, pageH - 17, { align: "center" });
   doc.text("Galle: No.130, 1/1 Maitipe 1st Lane, Galle, Sri Lanka", W / 2, pageH - 12.5, { align: "center" });
-  doc.text("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 078 966 9666", W / 2, pageH - 8, { align: "center" });
+  doc.text("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 071 966 9666", W / 2, pageH - 8, { align: "center" });
   doc.text("www.surgicals.lk  |  BR: 9816", W / 2, pageH - 3.5, { align: "center" });
 
   doc.save(`${M.isBill ? "Invoice" : "Quotation"}${m.ref ? "-" + m.ref : ""}.pdf`);
@@ -1771,6 +1842,24 @@ async function exportDOCX() {
     ]
   });
 
+  // Advance payments (deducted) + balance due, shown beneath the total row.
+  const advanceTableRows = M.advanceRows.map(r =>
+    new TableRow({
+      children: [
+        new TableCell({ borders: noBorder, columnSpan: 2, children: [new Paragraph({ children: [] })] }),
+        new TableCell({ borders: noBorder, children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [reg(r.label, "334155", 18)] })] }),
+        new TableCell({ borders: noBorder, children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [reg(`Rs. ${fmt(r.value)}`, "334155", 18)] })] }),
+      ]
+    })
+  );
+  const balanceRow = new TableRow({
+    children: [
+      new TableCell({ borders: noBorder, columnSpan: 2, shading: { type: ShadingType.SOLID, color: tealColor }, children: [new Paragraph({ children: [] })] }),
+      new TableCell({ borders: noBorder, shading: { type: ShadingType.SOLID, color: tealColor }, children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [bold("Balance Due", "FFFFFF", 19)] })] }),
+      new TableCell({ borders: noBorder, shading: { type: ShadingType.SOLID, color: tealColor }, children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [bold(`Rs. ${fmt(M.balanceDue)}`, "FFFFFF", 19)] })] }),
+    ]
+  });
+
   // ── Signatures ──
   let sigBlock = [];
   if (M.sigAuth || M.sigRecv) {
@@ -1831,7 +1920,7 @@ async function exportDOCX() {
     new Paragraph({ spacing: { after: 80 }, children: [reg(M.salutation, "0F172A", 19)] }),
     new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: M.subjectLabel, bold: true, underline: { type: UnderlineType.SINGLE }, color: "0F172A", size: 20, font: "Calibri" })] }),
     ...(m.by ? [new Paragraph({ spacing: { after: 120 }, children: [reg(`Prepared by: ${m.by}`, "64748B", 17)] })] : []),
-    new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...dataRows, ...summaryTableRows, ...(M.showTotal ? [totalRow] : [])] }),
+    new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [headerRow, ...dataRows, ...summaryTableRows, ...(M.showTotal ? [totalRow] : []), ...(M.advanceRows.length ? [...advanceTableRows, balanceRow] : [])] }),
     ...(m.bankDetails || m.paymentMethod || m.paymentDue || m.paymentNotes ? [
       spacer(200),
       new Paragraph({ spacing: { after: 60 }, children: [reg("Account details as below,", "0F172A", 19)] }),
@@ -1850,7 +1939,7 @@ async function exportDOCX() {
 
   const footerPara0 = new Paragraph({ alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 6, color: tealColor } }, spacing: { before: 80, after: 20 }, children: [reg("Colombo: 966/5, 35th Lane, Pothuarawa Road, Malabe, Sri Lanka", "64748B", 15)] });
   const footerPara = new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [reg("Galle: No.130, 1/1 Maitipe 1st Lane, Galle, Sri Lanka", "64748B", 15)] });
-  const footerPara2 = new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [reg("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 078 966 9666", "64748B", 15)] });
+  const footerPara2 = new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [reg("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 071 966 9666", "64748B", 15)] });
   const footerPara3 = new Paragraph({ alignment: AlignmentType.CENTER, children: [reg("www.surgicals.lk  |  BR: 9816", "64748B", 15)] });
 
   const wordDoc = new Document({
@@ -1877,7 +1966,7 @@ async function exportDOCX() {
 function currentDocState() {
   return {
     savedAt: Date.now(),
-    docType, lineItems, discount, tax,
+    docType, lineItems, discount, tax, advances,
     fields: getDocMeta(),
   };
 }
@@ -1905,6 +1994,7 @@ function applyDocState(s) {
   lineItems = (s.lineItems || []).map(i => ({ ...i, id: newItemId() }));
   discount = s.discount || null;
   tax      = s.tax || null;
+  advances = Array.isArray(s.advances) ? s.advances.map(a => ({ ...a })) : [];
   const f = s.fields || {};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
   set("doc-ref", f.ref); set("doc-date", f.date); set("doc-valid", f.valid); set("doc-by", f.by);
@@ -2000,6 +2090,7 @@ function resetDoc() {
   itemIdSeq = 0;
   discount = null;
   tax = null;
+  advances = [];
   ["doc-ref","doc-date","doc-valid","doc-by","doc-signoff","doc-subject","doc-salutation",
    "buyer-name","buyer-address","buyer-phone","buyer-email",
    "payment-method","payment-due","bank-details","payment-notes","doc-notes","doc-terms"]
@@ -2051,6 +2142,13 @@ function initApp() {
   });
   document.getElementById("toggle-tax-btn").addEventListener("click", () => {
     tax = { type: "pct", value: "", label: "VAT" }; renderTotals(); updateExportLabel();
+  });
+
+  document.getElementById("toggle-advance-btn").addEventListener("click", () => {
+    advances.push({ label: "Advance payment", amount: "", date: "" });
+    renderTotals(); updateExportLabel();
+    const el = document.getElementById("adv-amount-" + (advances.length - 1));
+    if (el) el.focus();
   });
 
   // Export
