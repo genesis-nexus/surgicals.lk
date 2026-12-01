@@ -1126,13 +1126,11 @@ function injectProductStructuredData() {
       "sku": p.sku,
       "image": `${origin}/${p.image.src}`,
       "description": description,
-      "brand": { "@type": "Brand", "name": "Hettiarachchi Surgicals" },
       "category": p.summary,
       "url": `${origin}/?product=${p.sku}`,
       "offers": {
         "@type": "Offer",
         "url": `${origin}/?product=${p.sku}`,
-        "availability": "https://schema.org/InStock",
         "priceCurrency": "LKR",
         ...(p.price ? { "price": String(p.price) } : {}),
         "seller": { "@id": `${origin}/#business` }
