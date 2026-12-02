@@ -2037,6 +2037,22 @@ p { color: var(--ink-700); text-wrap: pretty; }
 /* ============================================================
    Wheelchair showroom
    ============================================================ */
+.wheelchair-prices {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto 32px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.wheelchair-prices th, .wheelchair-prices td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--separator);
+  vertical-align: top;
+}
+.wheelchair-prices thead { background: var(--teal-50); }
+.wheelchair-prices small { display: block; font-weight: 400; }
+.wheelchair-prices a { display: block; padding: 4px 0; text-decoration: underline; }
+
 .showroom {
   position: relative;
   display: grid;
