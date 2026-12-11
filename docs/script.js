@@ -1117,7 +1117,9 @@ function injectProductStructuredData() {
     }))
   };
 
-  const productSchemas = products.map(p => {
+  // Only priced products get Product + Offer markup: Google treats an Offer
+  // without a price as invalid. Unpriced items stay in the ItemList above.
+  const productSchemas = products.filter(p => p.price).map(p => {
     const description = [p.material, p.dimensions, ...(p.features || [])].filter(Boolean).join(" · ") || `${p.title} — available from Hettiarachchi Surgicals.`;
     return {
       "@context": "https://schema.org",
@@ -1132,7 +1134,7 @@ function injectProductStructuredData() {
         "@type": "Offer",
         "url": `${origin}/?product=${p.sku}`,
         "priceCurrency": "LKR",
-        ...(p.price ? { "price": String(p.price) } : {}),
+        "price": String(p.price),
         "seller": { "@id": `${origin}/#business` }
       }
     };
