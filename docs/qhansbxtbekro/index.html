@@ -396,6 +396,8 @@
   .pm-grid .del:hover { color: var(--danger); }
   .pm-head { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-500); font-weight: 700; }
   .hint { font-size: 0.75rem; color: var(--ink-500); margin-bottom: 0.75rem; }
+  .is-hidden { display: none !important; }
+  .workspace.letter-mode { grid-template-columns: minmax(0, 900px); justify-content: center; }
 </style>
 </head>
 <body>
@@ -439,7 +441,7 @@
 
   <div class="workspace">
     <!-- Left: product picker -->
-    <div>
+    <div id="product-panel">
       <div class="panel">
         <div class="panel-header">Products</div>
         <div class="panel-body">
@@ -465,6 +467,7 @@
           <div class="doc-type-tabs" id="doc-type-tabs">
             <button class="doc-type-tab active" data-type="quotation" type="button">Quotation</button>
             <button class="doc-type-tab" data-type="bill" type="button">Bill / Invoice</button>
+            <button class="doc-type-tab" data-type="letter" type="button">Letter</button>
           </div>
         </div>
         <div class="panel-body">
@@ -477,12 +480,12 @@
               <label>Date</label>
               <input type="date" id="doc-date">
             </div>
-            <div class="form-group">
-              <label>Valid Until <span style="opacity:0.5;font-weight:400" id="valid-label">(Quotation only)</span></label>
+            <div class="form-group" id="valid-group">
+              <label id="valid-group-label">Valid Until <span style="opacity:0.5;font-weight:400" id="valid-label">(Quotation only)</span></label>
               <input type="date" id="doc-valid">
             </div>
             <div class="form-group">
-              <label>Prepared By</label>
+              <label id="by-label">Prepared By</label>
               <input type="text" id="doc-by" placeholder="Staff name">
             </div>
             <div class="form-group">
@@ -498,8 +501,8 @@
       </div>
 
       <!-- Buyer details -->
-      <div class="panel">
-        <div class="panel-header">Buyer / Client Details</div>
+      <div class="panel" id="panel-buyer">
+        <div class="panel-header" id="buyer-title">Buyer / Client Details</div>
         <div class="panel-body">
           <div class="doc-meta-grid">
             <div class="form-group full">
@@ -526,8 +529,37 @@
         </div>
       </div>
 
+      <!-- Letter body (letter mode only) -->
+      <div class="panel is-hidden" id="panel-letter">
+        <div class="panel-header">Letter Content</div>
+        <div class="panel-body">
+          <div class="doc-meta-grid">
+            <div class="form-group full">
+              <label>Body <span style="opacity:0.5;font-weight:400">(blank line = new paragraph)</span></label>
+              <textarea id="letter-body" rows="14" placeholder="Write the letter here…"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Closing</label>
+              <input type="text" id="letter-closing" placeholder="Yours faithfully,">
+            </div>
+            <div class="form-group">
+              <label>Signatory Designation</label>
+              <input type="text" id="letter-designation" placeholder="e.g. Managing Director">
+            </div>
+            <div class="form-group">
+              <label>Enclosures</label>
+              <input type="text" id="letter-enclosures" placeholder="e.g. Price list (2 pages)">
+            </div>
+            <div class="form-group">
+              <label>CC</label>
+              <input type="text" id="letter-cc" placeholder="Copy to…">
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Line items -->
-      <div class="panel">
+      <div class="panel" id="panel-items">
         <div class="panel-header">
           Line Items
           <span id="item-count" style="font-size:0.78rem;font-weight:400;color:var(--ink-500)">0 items</span>
@@ -985,6 +1017,11 @@ function getDocMeta() {
     paymentNotes: document.getElementById("payment-notes").value.trim(),
     notes:        document.getElementById("doc-notes").value.trim(),
     terms:        document.getElementById("doc-terms").value.trim(),
+    letterBody:   document.getElementById("letter-body").value.trim(),
+    closing:      document.getElementById("letter-closing").value.trim(),
+    designation:  document.getElementById("letter-designation").value.trim(),
+    enclosures:   document.getElementById("letter-enclosures").value.trim(),
+    cc:           document.getElementById("letter-cc").value.trim(),
   };
 }
 
@@ -1014,7 +1051,8 @@ function escHtml(str) {
 function buildDocModel() {
   const m = getDocMeta();
   const isBill = docType === "bill";
-  const showTotal = hasTotaledItems();
+  const isLetter = docType === "letter";
+  const showTotal = !isLetter && hasTotaledItems();
 
   // Summary rows shown under the items table (subtotal / discount / tax / total).
   const summaryRows = [];
@@ -1042,8 +1080,12 @@ function buildDocModel() {
   return {
     showTotal,
     isBill,
-    typeLabel:    isBill ? "BILL / INVOICE" : "QUOTATION",
-    subjectLabel: m.subject || (isBill ? "Invoice for Supplies" : "Quotation for Surgical Supplies"),
+    isLetter,
+    typeLabel:    isLetter ? "" : isBill ? "BILL / INVOICE" : "QUOTATION",
+    subjectLabel: isLetter ? m.subject : (m.subject || (isBill ? "Invoice for Supplies" : "Quotation for Surgical Supplies")),
+    letterParagraphs: isLetter ? m.letterBody.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean) : [],
+    closing:      m.closing || "Yours faithfully,",
+    fileName:     `${isLetter ? "Letter" : isBill ? "Invoice" : "Quotation"}${m.ref ? "-" + m.ref : ""}`,
     salutation:   m.salutation || "Dear Sir/Madam,",
     signoffName:  m.signoff || m.by || "Hettiarachchi Surgicals",
     totalLabel:   isBill ? "Total Due" : "Total",
@@ -1051,7 +1093,7 @@ function buildDocModel() {
     metaLines: [
       ...(m.ref  ? [`Ref: ${m.ref}`]                            : []),
       ...(m.date ? [`Date: ${formatDate(m.date)}`]              : []),
-      ...(!isBill && m.valid ? [`Valid until: ${formatDate(m.valid)}`] : []),
+      ...(!isBill && !isLetter && m.valid ? [`Valid until: ${formatDate(m.valid)}`] : []),
     ],
     tableHead: ["Name of the Item", "Qty", "Unit Price (Rs.)", "Total (Rs.)"],
     tableBody: lineItems.map(item => [
@@ -1433,15 +1475,35 @@ function updateAdjustToolbar() {
 // ═══════════════════════════════════════════════════════════════
 // DOC TYPE TABS
 // ═══════════════════════════════════════════════════════════════
+// Sync every type-dependent bit of UI (tabs, visible panels, labels).
+function applyDocTypeUI() {
+  const isLetter = docType === "letter";
+  document.getElementById("doc-type-tabs").querySelectorAll(".doc-type-tab")
+    .forEach(t => t.classList.toggle("active", t.dataset.type === docType));
+  document.getElementById("valid-label").style.display = docType === "quotation" ? "" : "none";
+  document.getElementById("valid-group").classList.toggle("is-hidden", isLetter);
+  ["panel-items", "panel-payment", "panel-notes"].forEach(id =>
+    document.getElementById(id).classList.toggle("is-hidden", isLetter));
+  document.getElementById("panel-letter").classList.toggle("is-hidden", !isLetter);
+  document.getElementById("product-panel").classList.toggle("is-hidden", isLetter);
+  document.getElementById("buyer-title").textContent = isLetter ? "Recipient Details" : "Buyer / Client Details";
+  document.getElementById("by-label").textContent = isLetter ? "Written By" : "Prepared By";
+  document.getElementById("doc-subject").placeholder = isLetter
+    ? "e.g. Request for tender documents" : "e.g. Quotation for Surgical Supplies";
+  document.querySelector(".workspace").classList.toggle("letter-mode", isLetter);
+  renderTotals();
+  updateExportLabel();
+}
+
 function bindDocTypeTabs() {
   document.getElementById("doc-type-tabs").querySelectorAll(".doc-type-tab").forEach(tab => {
     tab.addEventListener("click", () => {
+      const prev = docType;
       docType = tab.dataset.type;
-      document.getElementById("doc-type-tabs").querySelectorAll(".doc-type-tab")
-        .forEach(t => t.classList.toggle("active", t.dataset.type === docType));
-      document.getElementById("valid-label").style.display = docType === "bill" ? "none" : "";
-      renderTotals();
-      updateExportLabel();
+      // Swap the auto-generated reference prefix, but never touch a hand-typed ref.
+      const refEl = document.getElementById("doc-ref");
+      if (refEl.value === defaultRef(prev)) refEl.value = defaultRef();
+      applyDocTypeUI();
     });
   });
 }
@@ -1449,9 +1511,14 @@ function bindDocTypeTabs() {
 function updateExportLabel() {
   const m = getDocMeta();
   const label = document.getElementById("export-label");
-  const typeLabel = docType === "bill" ? "Bill / Invoice" : "Quotation";
+  const typeLabel = docType === "bill" ? "Bill / Invoice" : docType === "letter" ? "Letter" : "Quotation";
   const ref = m.ref || "—";
   const buyer = m.buyer || "—";
+  if (docType === "letter") {
+    const words = m.letterBody ? m.letterBody.split(/\s+/).length : 0;
+    label.innerHTML = `<strong>${escHtml(typeLabel)}</strong> · Ref: ${escHtml(ref)} · To: ${escHtml(buyer)} · ${words} word(s)`;
+    return;
+  }
   const totalPart = hasTotaledItems()
     ? (hasAdvances() ? ` · LKR ${fmt(grandTotal())} (balance LKR ${fmt(balanceDue())})` : ` · LKR ${fmt(grandTotal())}`)
     : "";
@@ -1488,18 +1555,8 @@ function loadLogoDataURL() {
   });
 }
 
-async function exportPDF() {
-  const M = buildDocModel();
-  const m = M.meta;
-  const { jsPDF } = window.jspdf;
-  const doc       = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  const W         = 210;
-  const margin    = 18;
-  const pageH     = 297;
+function drawPdfHeader(doc, M, logoData, W, margin) {
   const LOGO_RATIO = 800 / 276;   // true logo aspect
-
-  const logoData = await loadLogoDataURL();
-
   // ── Header band ──
   doc.setFillColor(255, 255, 255);
   doc.rect(0, 0, W, 42, "F");
@@ -1514,10 +1571,12 @@ async function exportPDF() {
     doc.text("Hettiarachchi Surgicals", 8, 18);
   }
 
-  doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(11, 98, 96);
-  doc.text(M.typeLabel, W - margin, 18, { align: "right" });
-  doc.setDrawColor(11, 98, 96); doc.setLineWidth(0.4);
-  doc.line(W - margin - doc.getTextWidth(M.typeLabel), 19.5, W - margin, 19.5);
+  if (M.typeLabel) {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(11, 98, 96);
+    doc.text(M.typeLabel, W - margin, 18, { align: "right" });
+    doc.setDrawColor(11, 98, 96); doc.setLineWidth(0.4);
+    doc.line(W - margin - doc.getTextWidth(M.typeLabel), 19.5, W - margin, 19.5);
+  }
 
   doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(100, 116, 139);
   let hy = 25;
@@ -1525,6 +1584,108 @@ async function exportPDF() {
 
   doc.setDrawColor(11, 98, 96); doc.setLineWidth(0.5);
   doc.line(0, 42, W, 42);
+}
+
+function drawPdfFooter(doc, W, pageH) {
+  doc.setFillColor(11, 98, 96);
+  doc.rect(0, pageH - 22, W, 22, "F");
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(191, 225, 224);
+  doc.text("Colombo: 966/5, 35th Lane, Pothuarawa Road, Malabe, Sri Lanka", W / 2, pageH - 17, { align: "center" });
+  doc.text("Galle: No.130, 1/1 Maitipe 1st Lane, Galle, Sri Lanka", W / 2, pageH - 12.5, { align: "center" });
+  doc.text("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 071 966 9666", W / 2, pageH - 8, { align: "center" });
+  doc.text("www.surgicals.lk  |  BR: 9816", W / 2, pageH - 3.5, { align: "center" });
+}
+
+// Letter PDF: letterhead on page 1, footer on every page, body flows across pages.
+function exportLetterPDF(doc, M, logoData, W, margin, pageH) {
+  const m = M.meta;
+  const maxW = W - margin * 2;
+  const bottom = pageH - 30;          // keep clear of the footer band
+  const lh = 5.2;                     // body line height (mm)
+  drawPdfHeader(doc, M, logoData, W, margin);
+  let y = 52;
+
+  const newPage = () => {
+    drawPdfFooter(doc, W, pageH);
+    doc.addPage();
+    y = 20;
+  };
+  const ensure = (h) => { if (y + h > bottom) newPage(); };
+  const ink = () => { doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(15, 23, 42); };
+
+  ink();
+  if (m.buyer)   { doc.setFont("helvetica", "bold"); doc.text(m.buyer, margin, y); ink(); y += 5.5; }
+  if (m.address) { m.address.split("\n").forEach(line => { doc.text(line.trim(), margin, y); y += 5; }); }
+  if (m.phone || m.email) {
+    doc.setTextColor(100, 116, 139);
+    if (m.phone) { doc.text(m.phone, margin, y); y += 4.5; }
+    if (m.email) { doc.text(m.email, margin, y); y += 4.5; }
+    ink();
+  }
+  y += 6;
+
+  doc.text(M.salutation, margin, y); y += 8;
+
+  if (M.subjectLabel) {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+    const subj = doc.splitTextToSize(M.subjectLabel, maxW);
+    subj.forEach(l => {
+      doc.text(l, margin, y);
+      doc.setDrawColor(15, 23, 42); doc.setLineWidth(0.25);
+      doc.line(margin, y + 0.9, margin + doc.getTextWidth(l), y + 0.9);
+      y += 5.5;
+    });
+    y += 4; ink();
+  }
+
+  M.letterParagraphs.forEach(par => {
+    // Keep single line breaks the author typed inside a paragraph.
+    par.split("\n").forEach(rawLine => {
+      doc.splitTextToSize(rawLine.trim() || " ", maxW).forEach(l => {
+        ensure(lh);
+        doc.text(l, margin, y);
+        y += lh;
+      });
+    });
+    y += 3.5;
+  });
+
+  // Closing block stays together so a signature never lands alone on a page.
+  const sigH = M.sigAuth ? 17 : 14;
+  ensure(8 + sigH + 22);
+  y += 3;
+  doc.text(M.closing, margin, y); y += 4;
+  if (M.sigAuth) { doc.addImage(M.sigAuth, "PNG", margin, y, 50, 50 / 3.5); y += 17; }
+  else { y += 14; }
+  doc.setFont("helvetica", "bold"); doc.text(M.signoffName, margin, y); y += 5; ink();
+  if (m.designation) { doc.text(m.designation, margin, y); y += 5; }
+
+  if (m.enclosures || m.cc) {
+    y += 4;
+    ensure(12);
+    doc.setFontSize(8.5); doc.setTextColor(71, 85, 105);
+    if (m.enclosures) { doc.text(`Enclosures: ${m.enclosures}`, margin, y); y += 4.5; }
+    if (m.cc)         { doc.text(`CC: ${m.cc}`, margin, y); y += 4.5; }
+  }
+
+  drawPdfFooter(doc, W, pageH);
+  doc.save(`${M.fileName}.pdf`);
+  showToast("PDF exported successfully.");
+}
+
+async function exportPDF() {
+  const M = buildDocModel();
+  const m = M.meta;
+  const { jsPDF } = window.jspdf;
+  const doc       = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const W         = 210;
+  const margin    = 18;
+  const pageH     = 297;
+
+  const logoData = await loadLogoDataURL();
+  if (M.isLetter) { exportLetterPDF(doc, M, logoData, W, margin, pageH); return; }
+
+  drawPdfHeader(doc, M, logoData, W, margin);
 
   let y = 52;
 
@@ -1699,16 +1860,9 @@ async function exportPDF() {
     y += 24;
   }
 
-  // ── Footer ──
-  doc.setFillColor(11, 98, 96);
-  doc.rect(0, pageH - 22, W, 22, "F");
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(191, 225, 224);
-  doc.text("Colombo: 966/5, 35th Lane, Pothuarawa Road, Malabe, Sri Lanka", W / 2, pageH - 17, { align: "center" });
-  doc.text("Galle: No.130, 1/1 Maitipe 1st Lane, Galle, Sri Lanka", W / 2, pageH - 12.5, { align: "center" });
-  doc.text("Tel: 077 706 8063 | 077 924 9267  |  WhatsApp: 071 820 8654  |  Colombo: 071 966 9666", W / 2, pageH - 8, { align: "center" });
-  doc.text("www.surgicals.lk  |  BR: 9816", W / 2, pageH - 3.5, { align: "center" });
+  drawPdfFooter(doc, W, pageH);
 
-  doc.save(`${M.isBill ? "Invoice" : "Quotation"}${m.ref ? "-" + m.ref : ""}.pdf`);
+  doc.save(`${M.fileName}.pdf`);
   showToast("PDF exported successfully.");
 }
 
@@ -1901,7 +2055,7 @@ async function exportDOCX() {
         new TableCell({
           borders: noBorder, width: { size: 45, type: WidthType.PERCENTAGE },
           children: [
-            new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 40 }, children: [bold(M.typeLabel, tealColor, 22)] }),
+            ...(M.typeLabel ? [new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 40 }, children: [bold(M.typeLabel, tealColor, 22)] })] : []),
             ...M.metaLines.map(l => new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 20 }, children: [reg(l, "64748B", 17)] })),
           ]
         }),
@@ -1909,7 +2063,35 @@ async function exportDOCX() {
     })]
   });
 
-  const children = [
+  // ── Letter body (letter mode replaces the items/payment/notes section) ──
+  const letterBlock = M.isLetter ? [
+    ...(M.subjectLabel ? [new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: M.subjectLabel, bold: true, underline: { type: UnderlineType.SINGLE }, color: "0F172A", size: 21, font: "Calibri" })] })] : []),
+    ...M.letterParagraphs.map(par => new Paragraph({
+      spacing: { after: 140, line: 300 },
+      children: par.split("\n").flatMap((ln, i) => [new TextRun({ text: ln.trim(), break: i ? 1 : 0, color: "0F172A", size: 21, font: "Calibri" })]),
+    })),
+    spacer(120),
+    new Paragraph({ spacing: { after: 60 }, keepNext: true, children: [reg(M.closing, "0F172A", 21)] }),
+    ...(M.sigAuth
+      ? [new Paragraph({ keepNext: true, children: [new ImageRun({ data: dataUrlToArrayBuffer(M.sigAuth), transformation: { width: 140, height: 40 }, type: "png" })] })]
+      : [new Paragraph({ keepNext: true, spacing: { before: 600 } })]),
+    new Paragraph({ keepNext: !!m.designation, spacing: { after: 20 }, children: [bold(M.signoffName, "0F172A", 21)] }),
+    ...(m.designation ? [new Paragraph({ children: [reg(m.designation, "0F172A", 21)] })] : []),
+    ...(m.enclosures ? [spacer(200), new Paragraph({ children: [reg(`Enclosures: ${m.enclosures}`, "475569", 18)] })] : []),
+    ...(m.cc ? [new Paragraph({ children: [reg(`CC: ${m.cc}`, "475569", 18)] })] : []),
+  ] : null;
+
+  const children = M.isLetter ? [
+    headerTable,
+    spacer(160),
+    ...(m.buyer   ? [new Paragraph({ spacing: { after: 40 }, children: [bold(m.buyer, "0F172A", 21)] })] : []),
+    ...(m.address ? m.address.split("\n").map(l => new Paragraph({ spacing: { after: 20 }, children: [reg(l.trim(), "0F172A", 21)] })) : []),
+    ...(m.phone   ? [new Paragraph({ spacing: { after: 20 }, children: [reg(m.phone, "64748B", 19)] })] : []),
+    ...(m.email   ? [new Paragraph({ spacing: { after: 80 }, children: [reg(m.email, "64748B", 19)] })] : []),
+    spacer(120),
+    new Paragraph({ spacing: { after: 160 }, children: [reg(M.salutation, "0F172A", 21)] }),
+    ...letterBlock,
+  ] : [
     headerTable,
     spacer(160),
     ...(m.buyer   ? [new Paragraph({ spacing: { after: 40 }, children: [reg(m.buyer, "0F172A", 19)] })] : []),
@@ -1944,7 +2126,7 @@ async function exportDOCX() {
 
   const wordDoc = new Document({
     creator: "Hettiarachchi Surgicals Admin",
-    title: `${M.typeLabel} ${m.ref || ""}`,
+    title: `${M.typeLabel || "Letter"} ${m.ref || ""}`,
     sections: [{
       properties: { page: { margin: { top: 720, bottom: 720, left: 900, right: 900 } } },
       children,
@@ -1954,7 +2136,7 @@ async function exportDOCX() {
 
   const blob = await Packer.toBlob(wordDoc);
   const url  = URL.createObjectURL(blob);
-  const a    = Object.assign(document.createElement("a"), { href: url, download: `${M.isBill ? "Invoice" : "Quotation"}${m.ref ? "-" + m.ref : ""}.docx` });
+  const a    = Object.assign(document.createElement("a"), { href: url, download: `${M.fileName}.docx` });
   a.click();
   URL.revokeObjectURL(url);
   showToast("DOCX exported successfully.");
@@ -2003,12 +2185,10 @@ function applyDocState(s) {
   set("payment-method", f.paymentMethod); set("payment-due", f.paymentDue);
   set("bank-details", f.bankDetails); set("payment-notes", f.paymentNotes);
   set("doc-notes", f.notes); set("doc-terms", f.terms);
-  // Doc type tabs
-  document.getElementById("doc-type-tabs").querySelectorAll(".doc-type-tab")
-    .forEach(t => t.classList.toggle("active", t.dataset.type === docType));
-  document.getElementById("valid-label").style.display = docType === "bill" ? "none" : "";
+  set("letter-body", f.letterBody); set("letter-closing", f.closing); set("letter-designation", f.designation);
+  set("letter-enclosures", f.enclosures); set("letter-cc", f.cc);
   renderItems();
-  updateExportLabel();
+  applyDocTypeUI();
 }
 
 function renderDraftsList() {
@@ -2023,7 +2203,7 @@ function renderDraftsList() {
       <div class="list-row" data-id="${escHtml(d.id)}">
         <div class="lr-main">
           <div class="lr-title">${escHtml(d.name || "Untitled")}</div>
-          <div class="lr-sub">${(d.docType === "bill" ? "Bill" : "Quotation")} · ${items} item(s) · ${when}</div>
+          <div class="lr-sub">${d.docType === "letter" ? "Letter" : `${d.docType === "bill" ? "Bill" : "Quotation"} · ${items} item(s)`} · ${when}</div>
         </div>
         <button class="btn btn-teal btn-sm" data-load="${escHtml(d.id)}" type="button">Load</button>
         <button class="btn btn-danger btn-sm" data-del="${escHtml(d.id)}" type="button">Delete</button>
@@ -2093,7 +2273,8 @@ function resetDoc() {
   advances = [];
   ["doc-ref","doc-date","doc-valid","doc-by","doc-signoff","doc-subject","doc-salutation",
    "buyer-name","buyer-address","buyer-phone","buyer-email",
-   "payment-method","payment-due","bank-details","payment-notes","doc-notes","doc-terms"]
+   "payment-method","payment-due","bank-details","payment-notes","doc-notes","doc-terms",
+   "letter-body","letter-closing","letter-designation","letter-enclosures","letter-cc"]
     .forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
   document.getElementById("doc-date").value = new Date().toISOString().slice(0,10);
   clearSig("sig-authorized");
@@ -2102,9 +2283,23 @@ function resetDoc() {
   updateExportLabel();
 }
 
-function defaultRef() {
+// Does the current document hold anything worth saving / confirming over?
+function hasContent() {
+  return docType === "letter" ? !!getDocMeta().letterBody : lineItems.length > 0;
+}
+
+function canExport() {
+  if (docType === "letter") {
+    if (!getDocMeta().letterBody) { showToast("Write the letter body first."); return false; }
+    return true;
+  }
+  if (!lineItems.length) { showToast("Add at least one item first."); return false; }
+  return true;
+}
+
+function defaultRef(type = docType) {
   const d = new Date();
-  return `QT-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-001`;
+  return `${type === "letter" ? "LT" : "QT"}-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-001`;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2153,22 +2348,20 @@ function initApp() {
 
   // Export
   document.getElementById("export-pdf-btn").addEventListener("click", () => {
-    if (!lineItems.length) { showToast("Add at least one item first."); return; }
+    if (!canExport()) return;
     exportPDF();
   });
   document.getElementById("export-docx-btn").addEventListener("click", () => {
-    if (!lineItems.length) { showToast("Add at least one item first."); return; }
+    if (!canExport()) return;
     exportDOCX();
   });
 
   // New doc
   document.getElementById("new-doc-btn").addEventListener("click", () => {
-    if (lineItems.length && !confirm("Start a new document? Current items will be cleared.")) return;
+    if (hasContent() && !confirm("Start a new document? Current content will be cleared.")) return;
     resetDoc();
     docType = "quotation";
-    document.getElementById("doc-type-tabs").querySelectorAll(".doc-type-tab")
-      .forEach(t => t.classList.toggle("active", t.dataset.type === "quotation"));
-    document.getElementById("valid-label").style.display = "";
+    applyDocTypeUI();
     document.getElementById("doc-ref").value = defaultRef();
     document.getElementById("doc-by").value  = "Hettiarachchi Surgicals";
     showToast("New document started.");
@@ -2176,7 +2369,7 @@ function initApp() {
 
   // Drafts
   document.getElementById("save-draft-btn").addEventListener("click", () => {
-    if (!lineItems.length) { showToast("Nothing to save yet."); return; }
+    if (!hasContent()) { showToast("Nothing to save yet."); return; }
     saveDraft();
   });
   document.getElementById("open-draft-btn").addEventListener("click", () => {
@@ -2228,7 +2421,7 @@ function initApp() {
   });
 
   // Keep export label live as meta fields change
-  ["doc-ref","buyer-name"].forEach(id =>
+  ["doc-ref","buyer-name","letter-body"].forEach(id =>
     document.getElementById(id).addEventListener("input", updateExportLabel));
 }
 
