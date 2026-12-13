@@ -37,7 +37,7 @@
     if (withId) return withId.id;
     var card = el.closest(".product-card");
     if (card) return "product_card";
-    if (el.closest("header")) return "header";
+    if (el.closest(".utility-bar, header")) return "header";
     return el.closest("footer") ? "footer" : "page";
   }
 
