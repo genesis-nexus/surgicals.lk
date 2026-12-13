@@ -1295,6 +1295,8 @@ p { color: var(--ink-700); text-wrap: pretty; }
 }
 .product-card__actions .btn--primary,
 .product-card__actions .btn--whatsapp { flex: 1; }
+/* Unpriced items: "Ask for price" on WhatsApp leads, "Add to quote" follows. */
+.product-card__actions--ask [data-ask-sku] { order: -1; }
 .product-card__share {
   flex-shrink: 0;
   width: 34px;
@@ -1328,6 +1330,8 @@ p { color: var(--ink-700); text-wrap: pretty; }
   .product-card__actions .btn-label { display: none; }
   .product-card__actions .btn-label--short { display: inline; }
   .product-card__actions [data-ask-sku] { width: 34px; padding: 0; flex: 0 0 34px; }
+  .product-card__actions--ask [data-ask-sku] { width: auto; padding: 0 10px; flex: 1; gap: 6px; }
+  .product-card__actions--ask [data-add-sku] { flex: 0 0 auto; }
 }
 @media (max-width: 680px) {
   .product-grid--rail .product-card__features,
