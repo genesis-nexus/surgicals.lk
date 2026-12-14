@@ -241,7 +241,7 @@ ${ld.map(o => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 
 
     <section class="section">
       <div class="container">
-        <h2>Other ${esc(cat.label.toLowerCase())} models</h2>
+        <h2>${esc(cat.otherHeading || `Other ${cat.label.toLowerCase()} models`)}</h2>
         <div class="landing-cross-links">
           ${siblingHtml}
         </div>
@@ -280,7 +280,8 @@ ${ld.map(o => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 
 function linkCategoryPages(entries) {
   const bySku = new Map(entries.map(e => [e.p.sku, e]));
   const changed = [];
-  for (const name of ["hospital-beds-sri-lanka.html", "hospital-furniture-sri-lanka.html", "wheelchairs-sri-lanka.html"]) {
+  for (const name of ["index.html", "hospital-beds-sri-lanka.html", "hospital-furniture-sri-lanka.html",
+    "surgical-consumables-sri-lanka.html", "wheelchairs-sri-lanka.html"]) {
     const file = path.join(DOCS, name);
     const before = fs.readFileSync(file, "utf8");
     let html = before;
@@ -351,8 +352,13 @@ function main() {
 
   for (const e of entries) {
     const cat = config.categories[e.page.category];
+    // Up to 8 links to related models, same kind of product first, so large
+    // groups such as trolleys don't turn into a long list.
     const siblings = entries.filter(o => o.page.category === e.page.category && o !== e)
-      .map(o => ({ slug: o.page.slug, title: o.p.title, sku: o.p.sku }));
+      .map((o, i) => ({ o, i, same: o.page.kicker === e.page.kicker ? 0 : 1 }))
+      .sort((a, b) => a.same - b.same || a.i - b.i)
+      .slice(0, 8)
+      .map(({ o }) => ({ slug: o.page.slug, title: o.p.title, sku: o.p.sku }));
     const out = buildPage(e.page, e.p, cat, siblings, chrome);
     const target = path.join(DOCS, out.file);
     const prev = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
