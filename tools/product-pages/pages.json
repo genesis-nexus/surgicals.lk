@@ -2,73 +2,825 @@
   "categories": {
     "wheelchairs": {
       "label": "Wheelchair",
-      "crumbs": [["Wheelchairs", "/wheelchairs-sri-lanka.html"]],
+      "crumbs": [
+        [
+          "Wheelchairs",
+          "/wheelchairs-sri-lanka.html"
+        ]
+      ],
       "guide": "Not sure which wheelchair fits? Send us the user's needs on WhatsApp (home, hospital, after surgery) and we'll recommend the right model.",
-      "guideLink": ["Compare all wheelchairs", "/wheelchairs-sri-lanka.html"]
+      "guideLink": [
+        "Compare all wheelchairs",
+        "/wheelchairs-sri-lanka.html"
+      ]
     },
     "beds": {
       "label": "Hospital bed",
-      "crumbs": [["Hospital Furniture", "/hospital-furniture-sri-lanka.html"], ["Hospital Beds", "/hospital-beds-sri-lanka.html"]],
+      "crumbs": [
+        [
+          "Hospital Furniture",
+          "/hospital-furniture-sri-lanka.html"
+        ],
+        [
+          "Hospital Beds",
+          "/hospital-beds-sri-lanka.html"
+        ]
+      ],
       "guide": "When requesting a quote, include the bed model code. If you also need a mattress, ask which sizes fit this model.",
-      "guideLink": ["Compare all hospital beds", "/hospital-beds-sri-lanka.html"]
+      "guideLink": [
+        "Compare all hospital beds",
+        "/hospital-beds-sri-lanka.html"
+      ]
+    },
+    "mobility": {
+      "label": "Mobility aid",
+      "crumbs": [],
+      "guide": "Not sure which mobility aid suits? Tell us the user's height, weight and needs on WhatsApp and we'll recommend one.",
+      "guideLink": [
+        "See our wheelchairs",
+        "/wheelchairs-sri-lanka.html"
+      ],
+      "otherHeading": "Other mobility aids"
+    },
+    "furniture": {
+      "label": "Hospital furniture",
+      "crumbs": [
+        [
+          "Hospital Furniture",
+          "/hospital-furniture-sri-lanka.html"
+        ]
+      ],
+      "guide": "For wards, OPDs and theatres, send the model code, quantity and delivery location on WhatsApp for a stamped quotation.",
+      "guideLink": [
+        "Compare all hospital furniture",
+        "/hospital-furniture-sri-lanka.html"
+      ],
+      "otherHeading": "Other examination beds and trolleys"
+    },
+    "mattress": {
+      "label": "Mattress",
+      "crumbs": [
+        [
+          "Hospital Furniture",
+          "/hospital-furniture-sri-lanka.html"
+        ],
+        [
+          "Hospital Beds",
+          "/hospital-beds-sri-lanka.html"
+        ]
+      ],
+      "guide": "When requesting a quote, include the bed model code so we can confirm the mattress fits.",
+      "guideLink": [
+        "Compare hospital beds",
+        "/hospital-beds-sri-lanka.html"
+      ],
+      "otherHeading": "Other mattresses"
+    },
+    "diagnostics": {
+      "label": "Diagnostic device",
+      "crumbs": [],
+      "guide": "Brands and stock change, so ask on WhatsApp for what we have in now and the current price.",
+      "guideLink": [
+        "Browse the full catalog",
+        "/#products"
+      ],
+      "otherHeading": "Other diagnostic devices"
+    },
+    "supports": {
+      "label": "Support and brace",
+      "crumbs": [],
+      "guide": "Sizes vary by product. Send the size or measurement you need on WhatsApp and we'll confirm the right fit.",
+      "guideLink": [
+        "Browse the full catalog",
+        "/#products"
+      ],
+      "otherHeading": "Other supports and braces"
+    },
+    "homecare": {
+      "label": "Home care product",
+      "crumbs": [],
+      "guide": "Ask on WhatsApp for current stock, pack sizes and the price, with delivery to your area.",
+      "guideLink": [
+        "Browse the full catalog",
+        "/#products"
+      ],
+      "otherHeading": "Other home care products"
+    },
+    "surgical": {
+      "label": "Surgical consumable",
+      "crumbs": [
+        [
+          "Surgical Consumables",
+          "/surgical-consumables-sri-lanka.html"
+        ]
+      ],
+      "guide": "For hospital and theatre orders, send the product code, size and quantity on WhatsApp for a stamped quotation.",
+      "guideLink": [
+        "See all surgical consumables",
+        "/surgical-consumables-sri-lanka.html"
+      ],
+      "otherHeading": "Other surgical products"
     }
   },
   "pages": [
-    { "sku": "WC01", "category": "wheelchairs", "slug": "adult-wheelchair-wc01", "kicker": "Manual wheelchair",
+    {
+      "sku": "WC01",
+      "category": "wheelchairs",
+      "slug": "adult-wheelchair-wc01",
+      "kicker": "Manual wheelchair",
       "short": "Foldable steel-frame manual wheelchair for home, clinic and hospital use",
       "intro": "A standard foldable manual wheelchair that suits most adults for home, clinic and hospital use. The steel frame folds to fit in a car boot, and a detachable footrest is available.",
-      "features": ["Foldable steel frame that fits in a car boot", "Leatherette seat and backrest", "Solid, low-maintenance tyres", "Detachable footrest option available"] },
-    { "sku": "WC02", "category": "wheelchairs", "slug": "functional-wheelchair-wc02", "kicker": "Manual wheelchair",
+      "features": [
+        "Foldable steel frame that fits in a car boot",
+        "Leatherette seat and backrest",
+        "Solid, low-maintenance tyres",
+        "Detachable footrest option available"
+      ]
+    },
+    {
+      "sku": "WC02",
+      "category": "wheelchairs",
+      "slug": "functional-wheelchair-wc02",
+      "kicker": "Manual wheelchair",
       "short": "Folding wheelchair with swing-away footrests for longer periods of sitting",
       "intro": "A durable frame with adjustable, swing-away footrests, for users who spend longer periods seated each day. It folds flat for transport and storage.",
-      "features": ["Adjustable, swing-away footrests", "Reinforced dual cross-brace frame", "Folds flat for transport and storage"] },
-    { "sku": "WC03", "category": "wheelchairs", "slug": "fully-functional-wheelchair-wc03", "kicker": "Wheelchair with elevating leg rests",
+      "features": [
+        "Adjustable, swing-away footrests",
+        "Reinforced dual cross-brace frame",
+        "Folds flat for transport and storage"
+      ]
+    },
+    {
+      "sku": "WC03",
+      "category": "wheelchairs",
+      "slug": "fully-functional-wheelchair-wc03",
+      "kicker": "Wheelchair with elevating leg rests",
       "short": "Wheelchair with elevating leg rests and a high backrest for recovery after surgery",
       "intro": "Elevating leg rests, a high backrest and a folding frame make this a good fit for recovery after surgery, swelling management and limited leg mobility.",
-      "features": ["Elevating, adjustable leg rests", "High backrest for extended comfort", "Suited to post-surgery and swelling management"] },
-    { "sku": "WC04", "category": "wheelchairs", "slug": "commode-wheelchair-wc04", "kicker": "Home-care wheelchair",
+      "features": [
+        "Elevating, adjustable leg rests",
+        "High backrest for extended comfort",
+        "Suited to post-surgery and swelling management"
+      ]
+    },
+    {
+      "sku": "WC04",
+      "category": "wheelchairs",
+      "slug": "commode-wheelchair-wc04",
+      "kicker": "Home-care wheelchair",
       "short": "Wheelchair with a removable commode pan for home care",
       "intro": "Mobility and toileting in one chair, for home care where getting to the bathroom is difficult. The commode pan lifts out for cleaning and the wheels lock for safe transfers.",
-      "features": ["Removable commode pan, easy to clean", "Padded seat with hygienic cut-out", "Lockable wheels for safe transfers"] },
-
-    { "sku": "MG1010", "seoName": "Two Function Hospital Bed", "category": "beds", "slug": "two-function-hospital-bed-mg1010", "kicker": "Two-function manual bed",
+      "features": [
+        "Removable commode pan, easy to clean",
+        "Padded seat with hygienic cut-out",
+        "Lockable wheels for safe transfers"
+      ]
+    },
+    {
+      "sku": "MG1010",
+      "seoName": "Two Function Hospital Bed",
+      "category": "beds",
+      "slug": "two-function-hospital-bed-mg1010",
+      "kicker": "Two-function manual bed",
       "short": "Back and knee adjustment with collapsible side rails",
-      "intro": "Adjusts the back and knee sections, the standard choice for general wards and home nursing. It has collapsible side rails and an optional baggage rack." },
-    { "sku": "MG1011", "seoName": "Head Adjustable Hospital Bed", "category": "beds", "slug": "head-adjustable-hospital-bed-mg1011", "kicker": "Head-adjustable bed",
+      "intro": "Adjusts the back and knee sections, the standard choice for general wards and home nursing. It has collapsible side rails and an optional baggage rack."
+    },
+    {
+      "sku": "MG1011",
+      "seoName": "Head Adjustable Hospital Bed",
+      "category": "beds",
+      "slug": "head-adjustable-hospital-bed-mg1011",
+      "kicker": "Head-adjustable bed",
       "short": "Head-section adjustment with collapsible side rails",
-      "intro": "Raises the head section only, the simplest and most affordable type of hospital bed. Collapsible side rails help keep the patient secure." },
-    { "sku": "MG1012", "seoName": "Home Care Bed, Head Adjustable", "category": "beds", "slug": "head-adjustable-home-care-bed-mg1012", "kicker": "Home-care bed",
+      "intro": "Raises the head section only, the simplest and most affordable type of hospital bed. Collapsible side rails help keep the patient secure."
+    },
+    {
+      "sku": "MG1012",
+      "seoName": "Home Care Bed, Head Adjustable",
+      "category": "beds",
+      "slug": "head-adjustable-home-care-bed-mg1012",
+      "kicker": "Home-care bed",
       "short": "Head-adjustable bed for home nursing with collapsible side rails",
-      "intro": "A head-adjustable bed designed for home nursing, with collapsible side rails." },
-    { "sku": "MG1013", "seoName": "Home Care Bed, Two Function", "category": "beds", "slug": "two-function-home-care-bed-mg1013", "kicker": "Home-care bed",
+      "intro": "A head-adjustable bed designed for home nursing, with collapsible side rails."
+    },
+    {
+      "sku": "MG1013",
+      "seoName": "Home Care Bed, Two Function",
+      "category": "beds",
+      "slug": "two-function-home-care-bed-mg1013",
+      "kicker": "Home-care bed",
       "short": "Back and knee adjustment for home nursing",
-      "intro": "Back and knee adjustment in a bed designed for home nursing, with collapsible side rails." },
-    { "sku": "MG1014", "seoName": "Stainless Steel Hospital Bed", "category": "beds", "slug": "stainless-steel-head-adjustable-bed-mg1014", "kicker": "Stainless steel bed",
+      "intro": "Back and knee adjustment in a bed designed for home nursing, with collapsible side rails."
+    },
+    {
+      "sku": "MG1014",
+      "seoName": "Stainless Steel Hospital Bed",
+      "category": "beds",
+      "slug": "stainless-steel-head-adjustable-bed-mg1014",
+      "kicker": "Stainless steel bed",
       "short": "Head-adjustable bed with a stainless steel frame",
-      "intro": "A head-adjustable bed with a stainless steel frame, in a compact 1850 × 810 mm size." },
-    { "sku": "MG1015", "seoName": "Basic Patient Bed", "category": "beds", "slug": "basic-patient-bed-mg1015", "kicker": "Flat patient bed",
+      "intro": "A head-adjustable bed with a stainless steel frame, in a compact 1850 × 810 mm size."
+    },
+    {
+      "sku": "MG1015",
+      "seoName": "Basic Patient Bed",
+      "category": "beds",
+      "slug": "basic-patient-bed-mg1015",
+      "kicker": "Flat patient bed",
       "short": "Flat patient bed on a steel frame with head and foot panels",
-      "intro": "A flat patient bed on a steel frame with head and foot panels, for basic ward and clinic use." },
-    { "sku": "MG1016", "seoName": "Three Function Manual Hospital Bed", "category": "beds", "slug": "three-function-manual-hospital-bed-mg1016", "kicker": "Three-function manual bed",
+      "intro": "A flat patient bed on a steel frame with head and foot panels, for basic ward and clinic use."
+    },
+    {
+      "sku": "MG1016",
+      "seoName": "Three Function Manual Hospital Bed",
+      "category": "beds",
+      "slug": "three-function-manual-hospital-bed-mg1016",
+      "kicker": "Three-function manual bed",
       "short": "Crank-operated back, knee and height adjustment with collapsible side rails",
-      "intro": "Crank-operated back, knee and height adjustment (430–700 mm), with collapsible side rails. A common choice for wards and for home patients who need the bed raised for care." },
-    { "sku": "MG1017", "seoName": "Five Function Hydraulic Hospital Bed", "category": "beds", "slug": "five-function-hydraulic-hospital-bed-mg1017", "kicker": "Five-function hydraulic bed",
+      "intro": "Crank-operated back, knee and height adjustment (430–700 mm), with collapsible side rails. A common choice for wards and for home patients who need the bed raised for care."
+    },
+    {
+      "sku": "MG1017",
+      "seoName": "Five Function Hydraulic Hospital Bed",
+      "category": "beds",
+      "slug": "five-function-hydraulic-hospital-bed-mg1017",
+      "kicker": "Five-function hydraulic bed",
       "short": "Hydraulic lift and Trendelenburg tilt for ICU and post-operative care",
-      "intro": "Five-function adjustment with Trendelenburg tilt and a hydraulic lift, for ICU, high-dependency and post-operative care. An IV pole is included." },
-    { "sku": "MG1018", "seoName": "Two Function Hospital Bed, Classic", "category": "beds", "slug": "two-function-hospital-bed-classic-mg1018", "kicker": "Two-function bed, classic style",
+      "intro": "Five-function adjustment with Trendelenburg tilt and a hydraulic lift, for ICU, high-dependency and post-operative care. An IV pole is included."
+    },
+    {
+      "sku": "MG1018",
+      "seoName": "Two Function Hospital Bed, Classic",
+      "category": "beds",
+      "slug": "two-function-hospital-bed-classic-mg1018",
+      "kicker": "Two-function bed, classic style",
       "short": "Back and knee adjustment with wood-style panels",
-      "intro": "Back and knee adjustment with wood-style head and foot panels and collapsible stainless steel side rails." },
-    { "sku": "MG1019", "seoName": "Head Adjustable Hospital Bed, Classic", "category": "beds", "slug": "head-adjustable-hospital-bed-classic-mg1019", "kicker": "Head-adjustable bed, classic style",
+      "intro": "Back and knee adjustment with wood-style head and foot panels and collapsible stainless steel side rails."
+    },
+    {
+      "sku": "MG1019",
+      "seoName": "Head Adjustable Hospital Bed, Classic",
+      "category": "beds",
+      "slug": "head-adjustable-hospital-bed-classic-mg1019",
+      "kicker": "Head-adjustable bed, classic style",
       "short": "Head adjustment with wood-style panels and stainless steel side rails",
-      "intro": "Head-section adjustment with wood-style head and foot panels and collapsible stainless steel side rails." },
-    { "sku": "MG1020", "seoName": "Three Function Hospital Bed, Classic", "category": "beds", "slug": "three-function-hospital-bed-classic-mg1020", "kicker": "Three-function bed, classic style",
+      "intro": "Head-section adjustment with wood-style head and foot panels and collapsible stainless steel side rails."
+    },
+    {
+      "sku": "MG1020",
+      "seoName": "Three Function Hospital Bed, Classic",
+      "category": "beds",
+      "slug": "three-function-hospital-bed-classic-mg1020",
+      "kicker": "Three-function bed, classic style",
       "short": "Back, knee and height adjustment with wood-style panels",
-      "intro": "Three-section and height adjustment (430–700 mm), with wood-style head and foot panels and collapsible stainless steel side rails." },
-    { "sku": "MG1021", "seoName": "Five Function Hospital Bed, Classic", "category": "beds", "slug": "five-function-hospital-bed-classic-mg1021", "kicker": "Five-function bed, classic style",
+      "intro": "Three-section and height adjustment (430–700 mm), with wood-style head and foot panels and collapsible stainless steel side rails."
+    },
+    {
+      "sku": "MG1021",
+      "seoName": "Five Function Hospital Bed, Classic",
+      "category": "beds",
+      "slug": "five-function-hospital-bed-classic-mg1021",
+      "kicker": "Five-function bed, classic style",
       "short": "Five-function adjustment with wood-style panels and an IV pole",
-      "intro": "Five-function adjustment with wood-style panels, collapsible stainless steel side rails and an IV pole included." },
-    { "sku": "MG1022", "seoName": "Electric Hospital Bed, Three Function", "category": "beds", "slug": "three-function-electric-hospital-bed-mg1022", "kicker": "Three-function electric bed",
+      "intro": "Five-function adjustment with wood-style panels, collapsible stainless steel side rails and an IV pole included."
+    },
+    {
+      "sku": "MG1022",
+      "seoName": "Electric Hospital Bed, Three Function",
+      "category": "beds",
+      "slug": "three-function-electric-hospital-bed-mg1022",
+      "kicker": "Three-function electric bed",
       "short": "Powered backrest and knee adjustment, mattress included",
-      "intro": "One-touch powered backrest and knee adjustment with the mattress included, a good choice for long-term home patients and their caregivers." }
+      "intro": "One-touch powered backrest and knee adjustment with the mattress included, a good choice for long-term home patients and their caregivers."
+    },
+    {
+      "sku": "CO01",
+      "category": "mobility",
+      "slug": "commode-chair-co01",
+      "kicker": "Commode chair",
+      "short": "Commode chair for safe toileting at home or in a ward",
+      "intro": "A commode chair lets a person with limited mobility use the toilet safely beside the bed, without walking to the bathroom."
+    },
+    {
+      "sku": "CO02",
+      "category": "mobility",
+      "slug": "high-commode-chair-co02",
+      "kicker": "Commode chair",
+      "short": "Raised commode chair for easier sitting and standing",
+      "intro": "A higher commode chair for users who find low seats hard to sit on or rise from, for use beside the bed or over a toilet."
+    },
+    {
+      "sku": "CO03",
+      "category": "mobility",
+      "slug": "commode-chair-with-wheels-co03",
+      "kicker": "Commode chair on wheels",
+      "short": "Commode chair with wheels for moving a patient to the bathroom",
+      "intro": "A commode chair on wheels, so a caregiver can move the user between bed and bathroom and use it for toileting."
+    },
+    {
+      "sku": "CO04",
+      "category": "mobility",
+      "slug": "padded-commode-chair-with-wheels-co04",
+      "kicker": "Padded commode chair on wheels",
+      "short": "Padded commode chair with wheels for longer sitting",
+      "intro": "A commode chair on wheels with a padded seat, for users who sit for longer and need a caregiver to move them."
+    },
+    {
+      "sku": "CO05",
+      "category": "mobility",
+      "slug": "toilet-chair-co05",
+      "kicker": "Toilet chair",
+      "short": "Toilet chair for safer toileting",
+      "intro": "A toilet chair for users who need support sitting down on and getting up from the toilet."
+    },
+    {
+      "sku": "CN01",
+      "category": "mobility",
+      "slug": "walking-cane-cn01",
+      "kicker": "Walking cane",
+      "short": "Single-point walking cane for light support",
+      "intro": "A single-point walking cane for users who need light support and balance when walking."
+    },
+    {
+      "sku": "CN02",
+      "category": "mobility",
+      "slug": "walking-cane-curved-handle-cn02",
+      "kicker": "Walking cane",
+      "short": "Walking cane with a curved handle",
+      "intro": "A walking cane with a classic curved handle, for light support and balance when walking."
+    },
+    {
+      "sku": "CN03",
+      "category": "mobility",
+      "slug": "walking-cane-shaped-handle-cn03",
+      "kicker": "Walking cane",
+      "short": "Walking cane with a shaped grip handle",
+      "intro": "A walking cane with a shaped handle that spreads the load across the palm, for light support when walking."
+    },
+    {
+      "sku": "CN04",
+      "category": "mobility",
+      "slug": "quad-cane-cn04",
+      "kicker": "Quad cane",
+      "short": "Four-point cane that stands on its own for extra stability",
+      "intro": "A quad cane with a four-point base for more stability than a single-point cane. It stands on its own when you let go."
+    },
+    {
+      "sku": "CN05",
+      "category": "mobility",
+      "slug": "tripod-cane-cn05",
+      "kicker": "Tripod cane",
+      "short": "Three-point cane for extra stability",
+      "intro": "A tripod cane with a three-point base, giving more stability than a single-point cane for users with weaker balance."
+    },
+    {
+      "sku": "CR01",
+      "category": "mobility",
+      "slug": "elbow-crutches-cr01",
+      "kicker": "Crutches",
+      "short": "Elbow (forearm) crutches for walking support",
+      "intro": "Elbow crutches, also called forearm crutches, for users who need to take weight off a leg over weeks or longer."
+    },
+    {
+      "sku": "CR02",
+      "category": "mobility",
+      "slug": "under-arm-crutches-cr02",
+      "kicker": "Crutches",
+      "short": "Under-arm (axillary) crutches for short-term recovery",
+      "intro": "Under-arm crutches, the usual choice for short-term recovery after a leg injury or surgery."
+    },
+    {
+      "sku": "WF01",
+      "category": "mobility",
+      "slug": "walking-frame-wf01",
+      "kicker": "Walking frame",
+      "short": "Walking frame (walker) for stable support when walking",
+      "intro": "A walking frame gives steady support on both sides for users recovering from surgery or with poor balance."
+    },
+    {
+      "sku": "DM01",
+      "seoName": "Norditalia BP-1000 BP Monitor",
+      "category": "diagnostics",
+      "slug": "norditalia-bp-1000-blood-pressure-monitor-dm01",
+      "kicker": "Blood pressure monitor",
+      "short": "Norditalia BP-1000 blood pressure monitor",
+      "intro": "The Norditalia BP-1000 blood pressure monitor, for checking blood pressure at home, in a pharmacy or in a clinic."
+    },
+    {
+      "sku": "DM02",
+      "seoName": "Berrcom Infrared Thermometer",
+      "category": "diagnostics",
+      "slug": "berrcom-non-contact-infrared-thermometer-dm02",
+      "kicker": "Infrared thermometer",
+      "short": "Berrcom non-contact infrared thermometer",
+      "intro": "A Berrcom infrared thermometer that reads temperature without touching the skin, for homes, clinics and workplaces."
+    },
+    {
+      "sku": "DM03",
+      "seoName": "3M Littmann Classic III Stethoscope",
+      "category": "diagnostics",
+      "slug": "3m-littmann-classic-iii-stethoscope-dm03",
+      "kicker": "Stethoscope",
+      "short": "3M Littmann Classic III stethoscope",
+      "intro": "The 3M Littmann Classic III stethoscope, a widely used stethoscope for doctors, nurses and medical students."
+    },
+    {
+      "sku": "DM04",
+      "seoName": "Blood Glucose Meter",
+      "category": "diagnostics",
+      "slug": "blood-glucose-meters-freestyle-optium-accu-chek-active-vivachek-ino-dm04",
+      "kicker": "Glucometer",
+      "short": "FreeStyle Optium, Accu-Chek Active and VivaChek Ino glucometers",
+      "intro": "Blood glucose meters from FreeStyle Optium, Accu-Chek Active and VivaChek Ino, for checking blood sugar at home. Ask which brand is in stock and about test strips."
+    },
+    {
+      "sku": "DM07",
+      "seoName": "Fingertip Pulse Oximeter X1805",
+      "category": "diagnostics",
+      "slug": "fingertip-pulse-oximeter-x1805-dm07",
+      "kicker": "Pulse oximeter",
+      "short": "Fingertip pulse oximeter, model X1805",
+      "intro": "A fingertip pulse oximeter (X1805) that clips on a finger to read oxygen saturation and pulse rate."
+    },
+    {
+      "sku": "DM08",
+      "category": "diagnostics",
+      "slug": "pediatric-bp-cuff-13-8-21-5-cm-dm08",
+      "kicker": "BP cuff",
+      "short": "Child-size BP cuff for 13.8 to 21.5 cm limbs",
+      "intro": "A paediatric blood pressure cuff for limb circumferences of 13.8 to 21.5 cm, for patient monitors and sphygmomanometers."
+    },
+    {
+      "sku": "SU01",
+      "seoName": "DYNA Clavicle Brace",
+      "category": "supports",
+      "slug": "dyna-clavicle-brace-su01",
+      "kicker": "Clavicle brace",
+      "short": "DYNA clavicle brace for collarbone support",
+      "intro": "A DYNA clavicle brace that holds the shoulders back to support the collarbone, for example after a fracture."
+    },
+    {
+      "sku": "SU02",
+      "category": "supports",
+      "slug": "dyna-arm-sling-su02",
+      "kicker": "Arm sling",
+      "short": "DYNA arm sling to rest and support the arm",
+      "intro": "A DYNA arm sling that rests and supports the forearm and wrist after an injury or surgery."
+    },
+    {
+      "sku": "SU03",
+      "category": "supports",
+      "slug": "dyna-soft-cervical-collar-su03",
+      "kicker": "Cervical collar",
+      "short": "DYNA soft cervical collar for neck support",
+      "intro": "A DYNA soft cervical collar that gives gentle support to the neck."
+    },
+    {
+      "sku": "SU04",
+      "seoName": "I-M Breathable Lumbar Support Belt",
+      "category": "supports",
+      "slug": "i-m-breathable-lumbar-support-belt-su04",
+      "kicker": "Lumbar support",
+      "short": "Breathable lumbar support belt with 4 stays",
+      "intro": "An I-M breathable lumbar support with four stays, worn around the lower back for support."
+    },
+    {
+      "sku": "BD01",
+      "seoName": "Anti-Decubitus Bubble Air Mattress",
+      "category": "mattress",
+      "slug": "anti-decubitus-bubble-air-mattress-bd01",
+      "kicker": "Air mattress",
+      "short": "Bubble air mattress to help prevent pressure sores",
+      "intro": "An anti-decubitus bubble mattress that helps prevent pressure sores (bed sores) for patients who spend long periods in bed."
+    },
+    {
+      "sku": "BD02",
+      "seoName": "Medtech AB-03 Air Pressure Mattress",
+      "category": "mattress",
+      "slug": "medtech-ab-03-air-pressure-mattress-bd02",
+      "kicker": "Air mattress",
+      "short": "Medtech AB-03 air pressure mattress",
+      "intro": "The Medtech AB-03 air pressure mattress, used to help prevent pressure sores for patients who spend long periods in bed."
+    },
+    {
+      "sku": "DI01",
+      "seoName": "Marvel Guard Adult Diapers, Medium",
+      "category": "homecare",
+      "slug": "marvel-guard-adult-diapers-medium-di01",
+      "kicker": "Adult diapers",
+      "short": "Marvel Guard adult diapers, medium, pack of 10",
+      "intro": "Marvel Guard adult diapers in medium size, in packs of 10, for home care and nursing."
+    },
+    {
+      "sku": "DI02",
+      "seoName": "Easy Friends Adult Diapers, Medium",
+      "category": "homecare",
+      "slug": "easy-friends-adult-diapers-medium-di02",
+      "kicker": "Adult diapers",
+      "short": "Easy Friends adult diapers, medium, pack of 10",
+      "intro": "Easy Friends adult diapers in medium size, in packs of 10, for home care and nursing."
+    },
+    {
+      "sku": "DI03",
+      "seoName": "Safe Guard Premium Adult Diapers, M/L",
+      "category": "homecare",
+      "slug": "safe-guard-premium-adult-diapers-m-l-di03",
+      "kicker": "Adult diapers",
+      "short": "Safe Guard Premium adult diapers, M/L, pack of 10",
+      "intro": "Safe Guard Premium adult diapers in M/L size, in packs of 10, for home care and nursing."
+    },
+    {
+      "sku": "SG01",
+      "category": "surgical",
+      "slug": "orthopaedic-implant-kit-plates-screws-wires-sg01",
+      "kicker": "Orthopaedic implants",
+      "short": "Orthopaedic plates, screws and wires",
+      "intro": "Orthopaedic implants including plates, screws and wires, supplied to hospitals and surgeons.",
+      "seoName": "Orthopaedic Implant Kit"
+    },
+    {
+      "sku": "SG02",
+      "seoName": "Panther Hemorrhoidal Stapler FCSSME33",
+      "category": "surgical",
+      "slug": "panther-hemorrhoidal-stapler-fcssme33-sg02",
+      "kicker": "Surgical stapler",
+      "short": "Single-use Panther hemorrhoidal stapler, FCSSME33",
+      "intro": "The Panther FCSSME33 single-use hemorrhoidal stapler, supplied to hospitals and theatres."
+    },
+    {
+      "sku": "SG03",
+      "seoName": "Panther Linear Cutter Stapler SSAB-80",
+      "category": "surgical",
+      "slug": "panther-linear-cutter-stapler-ssab-80-sg03",
+      "kicker": "Surgical stapler",
+      "short": "Panther SSAB-80 linear cutter stapler",
+      "intro": "The Panther SSAB-80 linear cutter stapler, supplied to hospitals and theatres. Reloading units (SADB-80D) are also available."
+    },
+    {
+      "sku": "SG04",
+      "seoName": "Linear Cutter Stapler Reload SADB-80D",
+      "category": "surgical",
+      "slug": "linear-cutter-stapler-reload-sadb-80d-sg04",
+      "kicker": "Stapler reload",
+      "short": "SADB-80D reloading unit for the linear cutter stapler",
+      "intro": "The SADB-80D reloading unit for the Panther SSAB-80 linear cutter stapler."
+    },
+    {
+      "sku": "IV01",
+      "seoName": "IV Cannula 14G to 26G",
+      "category": "surgical",
+      "slug": "iv-cannula-14g-to-26g-with-wings-and-port-iv01",
+      "kicker": "IV cannula",
+      "short": "Sterile IV cannula, 14G to 26G, with wings and injection port",
+      "intro": "A sterile, single-use IV cannula in sizes 14G to 26G with universal colour coding, stabilising wings and a one-way injection port."
+    },
+    {
+      "sku": "CT01",
+      "seoName": "Silicone Foley Catheter, 2-Way",
+      "category": "surgical",
+      "slug": "silicone-foley-catheter-2-way-ct01",
+      "kicker": "Foley catheter",
+      "short": "All-silicone 2-way Foley catheter",
+      "intro": "A 2-way Foley catheter made entirely of medical-grade silicone, suited to long-term catheterisation."
+    },
+    {
+      "sku": "CT02",
+      "seoName": "Latex Foley Catheter, 2-Way",
+      "category": "surgical",
+      "slug": "silicone-coated-latex-foley-catheter-2-way-ct02",
+      "kicker": "Foley catheter",
+      "short": "Silicone-coated latex 2-way Foley catheter, 14 to 26 Fr",
+      "intro": "A 2-way Foley balloon catheter in silicone-coated natural latex, with colour-coded valves for sizes 14 to 26 Fr."
+    },
+    {
+      "sku": "CT03",
+      "seoName": "Triple Lumen CVC Kit 7Fr",
+      "category": "surgical",
+      "slug": "triple-lumen-central-venous-catheter-kit-7fr-ct03",
+      "kicker": "Central venous catheter",
+      "short": "Triple lumen CVC kit, 7Fr × 15 cm",
+      "intro": "A triple lumen central venous catheter kit (7Fr × 15 cm) with a Seldinger insertion set, for multi-line ICU therapy."
+    },
+    {
+      "sku": "AN01",
+      "seoName": "Cuffed Endotracheal Tube, Oral/Nasal",
+      "category": "surgical",
+      "slug": "cuffed-endotracheal-tube-oral-nasal-an01",
+      "kicker": "Endotracheal tube",
+      "short": "Cuffed oral/nasal endotracheal tube with Murphy eye",
+      "intro": "Cuffed oral/nasal endotracheal tubes in clear medical-grade PVC, with a high-volume low-pressure cuff and ISO 15 mm connector."
+    },
+    {
+      "sku": "AN02",
+      "seoName": "Double Lumen Endobronchial Tube",
+      "category": "surgical",
+      "slug": "double-lumen-endobronchial-tube-an02",
+      "kicker": "Endobronchial tube",
+      "short": "Double lumen tube for one-lung ventilation",
+      "intro": "A double lumen endobronchial tube for one-lung ventilation in thoracic surgery, in a range of adult French sizes."
+    },
+    {
+      "sku": "CV01",
+      "seoName": "Annuloplasty Ring",
+      "category": "surgical",
+      "slug": "annuloplasty-ring-for-heart-valve-repair-cv01",
+      "kicker": "Cardiac implant",
+      "short": "Annuloplasty ring for mitral and tricuspid valve repair",
+      "intro": "An annuloplasty ring for mitral and tricuspid heart valve repair, supplied sterile in a range of sizes."
+    },
+    {
+      "sku": "NS01",
+      "seoName": "Flow Regulating CSF Shunt Valve",
+      "category": "surgical",
+      "slug": "flow-regulating-csf-shunt-valve-ns01",
+      "kicker": "Neurosurgical implant",
+      "short": "Flow-regulating CSF shunt valve for hydrocephalus",
+      "intro": "A flow-regulating CSF shunt valve for hydrocephalus management, supplied sterile."
+    },
+    {
+      "sku": "RS01",
+      "seoName": "Nasal Oxygen Cannula",
+      "category": "homecare",
+      "slug": "nasal-oxygen-cannula-adult-and-paediatric-rs01",
+      "kicker": "Oxygen cannula",
+      "short": "Nasal oxygen cannula in adult and paediatric sizes",
+      "intro": "A soft nasal oxygen cannula in adult and paediatric sizes, with about 2 m of tubing and a universal connector for concentrators and cylinders."
+    },
+    {
+      "sku": "RS02",
+      "seoName": "Nebulizer Mask Kit",
+      "category": "homecare",
+      "slug": "nebulizer-mask-kit-rs02",
+      "kicker": "Nebulizer mask",
+      "short": "Nebulizer mask kit with chamber and tubing",
+      "intro": "A nebulizer mask kit with medication chamber and about 2 m of tubing, for standard nebulizer compressors."
+    },
+    {
+      "sku": "HC01",
+      "seoName": "Portable Phlegm Suction Unit 9E-A",
+      "category": "homecare",
+      "slug": "portable-phlegm-suction-unit-9e-a-hc01",
+      "kicker": "Suction unit",
+      "short": "Portable phlegm suction unit, model 9E-A",
+      "intro": "A portable suction unit (9E-A) for clearing phlegm and secretions, for home care and clinics."
+    },
+    {
+      "sku": "HC02",
+      "seoName": "Benice Facial Steamer BNS-016",
+      "category": "homecare",
+      "slug": "benice-facial-steamer-bns-016-hc02",
+      "kicker": "Facial steamer",
+      "short": "Benice BNS-016 facial steamer",
+      "intro": "The Benice BNS-016 facial steamer."
+    },
+    {
+      "sku": "HC03",
+      "category": "homecare",
+      "slug": "beta-diabetic-footwear-hc03",
+      "kicker": "Diabetic footwear",
+      "short": "Beta footwear designed for diabetic feet",
+      "intro": "Beta diabetic footwear, designed for people with diabetes who need to protect their feet. Ask for the sizes in stock."
+    },
+    {
+      "sku": "HC04",
+      "seoName": "TexStretch Resistance Bands",
+      "category": "homecare",
+      "slug": "texstretch-resistance-bands-hc04",
+      "kicker": "Rehabilitation bands",
+      "short": "TexStretch rehabilitation bands and accessories",
+      "intro": "TexStretch rehabilitation bands and accessories for exercise and physiotherapy."
+    },
+    {
+      "sku": "MG2010",
+      "category": "furniture",
+      "slug": "gynecological-bed-mg2010",
+      "kicker": "Gynaecological examination bed",
+      "short": "Examination bed with leg supports and stirrups",
+      "intro": "A gynaecological examination bed with a reclining backrest, adjustable leg supports and stirrups, for clinics and OPDs."
+    },
+    {
+      "sku": "MG2011",
+      "category": "furniture",
+      "slug": "tilt-bed-mg2011",
+      "kicker": "Tilt bed",
+      "short": "Tilting examination bed on a single-column base",
+      "intro": "A tilt bed with Trendelenburg tilt on a single-column base, with a padded surface."
+    },
+    {
+      "sku": "MG2012",
+      "category": "furniture",
+      "slug": "examination-bed-mg2012",
+      "kicker": "Examination bed",
+      "short": "Examination couch with a reclining backrest",
+      "intro": "An examination bed with a reclining backrest and padded surface, for clinics, OPDs and doctors' rooms."
+    },
+    {
+      "sku": "MG2013A",
+      "category": "furniture",
+      "slug": "examination-bed-with-cabinet-mg2013a",
+      "kicker": "Examination bed",
+      "short": "Examination bed with built-in storage and a step stool",
+      "intro": "An examination bed with a reclining backrest, built-in storage cabinets and a step stool included."
+    },
+    {
+      "sku": "MG2014",
+      "category": "furniture",
+      "slug": "gynecological-bed-stainless-steel-mg2014",
+      "kicker": "Gynaecological examination bed",
+      "short": "Stainless steel gynaecological bed with stirrups",
+      "intro": "A stainless steel gynaecological bed with a reclining backrest, adjustable leg supports and stirrups."
+    },
+    {
+      "sku": "MG2015",
+      "category": "furniture",
+      "slug": "examination-bed-stainless-steel-mg2015",
+      "kicker": "Examination bed",
+      "short": "Stainless steel examination bed",
+      "intro": "A stainless steel examination bed with a reclining backrest and padded surface."
+    },
+    {
+      "sku": "MG4010",
+      "category": "furniture",
+      "slug": "patient-transport-trolley-stainless-steel-mg4010",
+      "kicker": "Patient trolley",
+      "short": "Height-adjustable stainless steel transport trolley",
+      "intro": "A stainless steel patient transport trolley with height adjustment (500–800 mm), adjustable backrest, side rails and heavy-duty castors.",
+      "seoName": "Stainless Steel Patient Transport Trolley"
+    },
+    {
+      "sku": "MG4011",
+      "category": "furniture",
+      "slug": "patient-transport-trolley-epoxy-steel-mg4011",
+      "kicker": "Patient trolley",
+      "short": "Height-adjustable transport trolley with IV pole",
+      "intro": "A patient transport trolley in epoxy-coated steel with height adjustment (500–800 mm), adjustable backrest, side rails, heavy-duty castors and an IV pole.",
+      "seoName": "Patient Transport Trolley, Epoxy Steel"
+    },
+    {
+      "sku": "MG4012",
+      "category": "furniture",
+      "slug": "patient-transfer-trolley-stainless-steel-mg4012",
+      "kicker": "Transfer trolley",
+      "short": "Stainless steel trolley with removable top for transfers",
+      "intro": "A stainless steel patient transfer trolley with a padded, removable top for easy patient transfer, and an IV pole.",
+      "seoName": "Stainless Steel Patient Transfer Trolley"
+    },
+    {
+      "sku": "MG4013",
+      "category": "furniture",
+      "slug": "stretcher-trolley-mg4013",
+      "kicker": "Stretcher trolley",
+      "short": "Stainless steel stretcher trolley with removable top",
+      "intro": "A stainless steel stretcher trolley with a removable top, heavy-duty castors and an IV pole."
+    },
+    {
+      "sku": "MG4014",
+      "category": "furniture",
+      "slug": "patient-trolley-stainless-steel-mg4014",
+      "kicker": "Patient trolley",
+      "short": "Stainless steel trolley with side rails",
+      "intro": "A stainless steel patient trolley with a stainless top, side rails and heavy-duty castors."
+    },
+    {
+      "sku": "MG4015",
+      "category": "furniture",
+      "slug": "patient-trolley-open-frame-mg4015",
+      "kicker": "Patient trolley",
+      "short": "Open-frame stainless steel trolley with lower shelf",
+      "intro": "An open-frame stainless steel patient trolley with a lower shelf and heavy-duty castors."
+    },
+    {
+      "sku": "MG4016",
+      "category": "furniture",
+      "slug": "patient-trolley-epoxy-steel-mg4016",
+      "kicker": "Patient trolley",
+      "short": "Trolley with removable aluminium top and side rails",
+      "intro": "A patient trolley in epoxy-coated steel with a removable aluminium top for easy transfer, side rails and heavy-duty castors."
+    },
+    {
+      "sku": "MG4017",
+      "category": "furniture",
+      "slug": "recovery-trolley-epoxy-steel-mg4017",
+      "kicker": "Recovery trolley",
+      "short": "Height-adjustable recovery trolley with IV pole",
+      "intro": "A recovery trolley in epoxy-coated steel with height adjustment (550–780 mm), adjustable backrest, heavy-duty castors and an IV pole."
+    },
+    {
+      "sku": "MG4019",
+      "category": "furniture",
+      "slug": "recovery-trolley-stainless-steel-mg4019",
+      "kicker": "Recovery trolley",
+      "short": "Stainless steel recovery trolley with hydraulic height",
+      "intro": "A stainless steel recovery trolley with hydraulic height adjustment (550–780 mm), adjustable backrest and side rails."
+    },
+    {
+      "sku": "MG4021",
+      "category": "furniture",
+      "slug": "patient-transfer-trolley-open-frame-mg4021",
+      "kicker": "Transfer trolley",
+      "short": "Open-frame stainless steel trolley with removable top",
+      "intro": "An open-frame stainless steel patient trolley with a removable top and heavy-duty castors.",
+      "seoName": "Open Frame Patient Transfer Trolley"
+    }
   ]
 }
