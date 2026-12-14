@@ -361,6 +361,14 @@ function main() {
     if (e.changed) fs.writeFileSync(target, out.html);
   }
 
+  const scriptFile = path.join(DOCS, "script.js");
+  const script = fs.readFileSync(scriptFile, "utf8");
+  const marker = /const productPagePaths = [\s\S]*?;\n\/\/ End generated product page paths\./;
+  if (!marker.test(script)) throw new Error("Missing product page paths marker in script.js");
+  const paths = Object.fromEntries(entries.map(({ page }) => [page.sku, `/${page.slug}.html`]));
+  const updated = script.replace(marker, `const productPagePaths = ${JSON.stringify(paths, null, 2)};\n// End generated product page paths.`);
+  if (updated !== script) fs.writeFileSync(scriptFile, updated);
+
   const linked = linkCategoryPages(entries);
   const sitemap = updateSitemap(entries, today);
   console.log(`pages: ${entries.length} (${entries.filter(e => e.changed).length} written)`);

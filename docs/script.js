@@ -475,7 +475,31 @@ function renderProductGrid(filter = "all") {
   if (count) count.textContent = `${list.length} products`;
 }
 
+// Generated from tools/product-pages/pages.json.
+const productPagePaths = {
+  "WC01": "/adult-wheelchair-wc01.html",
+  "WC02": "/functional-wheelchair-wc02.html",
+  "WC03": "/fully-functional-wheelchair-wc03.html",
+  "WC04": "/commode-wheelchair-wc04.html",
+  "MG1010": "/two-function-hospital-bed-mg1010.html",
+  "MG1011": "/head-adjustable-hospital-bed-mg1011.html",
+  "MG1012": "/head-adjustable-home-care-bed-mg1012.html",
+  "MG1013": "/two-function-home-care-bed-mg1013.html",
+  "MG1014": "/stainless-steel-head-adjustable-bed-mg1014.html",
+  "MG1015": "/basic-patient-bed-mg1015.html",
+  "MG1016": "/three-function-manual-hospital-bed-mg1016.html",
+  "MG1017": "/five-function-hydraulic-hospital-bed-mg1017.html",
+  "MG1018": "/two-function-hospital-bed-classic-mg1018.html",
+  "MG1019": "/head-adjustable-hospital-bed-classic-mg1019.html",
+  "MG1020": "/three-function-hospital-bed-classic-mg1020.html",
+  "MG1021": "/five-function-hospital-bed-classic-mg1021.html",
+  "MG1022": "/three-function-electric-hospital-bed-mg1022.html"
+};
+// End generated product page paths.
+
 function renderCardInner(p) {
+  const path = productPagePaths[p.sku];
+  const title = escapeHtml(p.title);
   const imgs = p.images || [p.image];
   const multi = imgs.length > 1;
   const pictures = imgs.map((img, i) => `
@@ -491,7 +515,7 @@ function renderCardInner(p) {
       ${multi ? `<span class="product-card__views" aria-label="${imgs.length} views available">${imgs.length} views</span>` : ""}
     </div>
     <div class="product-card__body">
-      <h3 class="product-card__title">${p.title}</h3>
+      <h3 class="product-card__title">${path ? `<a href="${path}">${title}</a>` : title}</h3>
       <span class="product-card__sku">Code ${p.sku}</span>
       ${p.price ? `
       <span class="product-card__price">
@@ -623,6 +647,7 @@ const Drawer = {
 
 function productDeepLink(sku) {
   const { origin, pathname } = window.location;
+  if (productPagePaths[sku]) return `${origin}${productPagePaths[sku]}`;
   return `${origin}${pathname}?product=${sku}#product-${sku}`;
 }
 
@@ -1104,6 +1129,8 @@ function injectProductStructuredData() {
     ? window.location.origin
     : "https://surgicals.lk";
 
+  const catalogUrl = p => origin + (productPagePaths[p.sku] || `/?product=${p.sku}`);
+
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -1112,7 +1139,7 @@ function injectProductStructuredData() {
     "itemListElement": products.map((p, i) => ({
       "@type": "ListItem",
       "position": i + 1,
-      "url": `${origin}/?product=${p.sku}`,
+      "url": catalogUrl(p),
       "name": p.title
     }))
   };
@@ -1129,10 +1156,10 @@ function injectProductStructuredData() {
       "image": `${origin}/${p.image.src}`,
       "description": description,
       "category": p.summary,
-      "url": `${origin}/?product=${p.sku}`,
+      "url": catalogUrl(p),
       "offers": {
         "@type": "Offer",
-        "url": `${origin}/?product=${p.sku}`,
+        "url": catalogUrl(p),
         "priceCurrency": "LKR",
         "price": String(p.price),
         "seller": { "@id": `${origin}/#business` }
