@@ -289,8 +289,8 @@ function linkCategoryPages(entries) {
       const m = card.match(/\(Code ([A-Z]+\d+)\)/);
       const e = m && bySku.get(m[1]);
       if (!e) return card;
-      return card.replace(/<h3 class="product-card__title">([^<]+)<\/h3>/,
-        (_, t) => `<h3 class="product-card__title"><a href="/${e.page.slug}.html">${t}</a></h3>`);
+      return card.replace(/<h3((?: id="[^"]*")? class="product-card__title")>([^<]+)<\/h3>/,
+        (_, attrs, t) => `<h3${attrs}><a href="/${e.page.slug}.html">${t}</a></h3>`);
     });
     // Wheelchair price table rows and showroom headings.
     for (const e of entries) {
