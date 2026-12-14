@@ -946,6 +946,40 @@ p { color: var(--ink-700); text-wrap: pretty; }
   .hero__h1-soft { display: inline; }
 }
 
+/* Home page on phones: get search and the first products onto the first
+   screen. The headline drops a size, the intro paragraph is hidden, the
+   slideshow becomes a short banner, and the popular-products rail moves up
+   ahead of the audience cards. Tablets and desktop are unchanged. */
+@media (max-width: 560px) {
+  .home-main { display: flex; flex-direction: column; }
+  .home-main > .hero--home,
+  .home-main > .section--popular { order: -1; }
+
+  .hero--home { padding: 16px 0 20px; }
+  .hero--home .hero__inner { gap: 16px; }
+  .hero--home h1 { font-size: clamp(1.625rem, 1.05rem + 2.6vw, 1.875rem); line-height: 1.12; letter-spacing: -0.026em; }
+  /* The headline already says what we sell; the long intro stays for
+     tablets, desktop and search engines. */
+  .hero--home .hero__lede { display: none; }
+  .hero--home .hero-search { margin-top: 14px; }
+  .hero--home .hero-search__field { height: 50px; }
+  .hero--home .hero-search__submit { height: 40px; }
+  .hero--home .hero-results { top: 56px; }
+  .hero--home .hero-shortcuts { margin-top: 10px; }
+  .hero--home .hero__viewport { aspect-ratio: 16 / 9; border-radius: 20px; }
+  .hero--home .hero__controls { margin-top: 8px; }
+  /* Swipe moves the slides on touch screens; the dots stay as the tap target. */
+  .hero--home .hero__slide-prev,
+  .hero--home .hero__slide-next { display: none; }
+
+  .home-main > .section--popular { padding: 24px 0 28px; }
+  .home-main > .section--popular .section-header { margin-bottom: 14px; text-align: left; }
+  .home-main > .section--popular .section-subtitle,
+  .home-main > .section--popular .eyebrow { display: none; }
+  .home-main > .section--popular h2 { font-size: 1.375rem; }
+  .home-main > .persona-doors { padding-top: 28px; }
+}
+
 /* ============================================================
    Persona doors
    ============================================================ */
