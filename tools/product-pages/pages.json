@@ -9,7 +9,7 @@
     "beds": {
       "label": "Hospital bed",
       "crumbs": [["Hospital Furniture", "/hospital-furniture-sri-lanka.html"], ["Hospital Beds", "/hospital-beds-sri-lanka.html"]],
-      "guide": "Pair any bed with an anti-decubitus air mattress to help prevent pressure sores. Send the patient's needs on WhatsApp and we'll quote the bed and mattress together.",
+      "guide": "When requesting a quote, include the bed model code. If you also need a mattress, ask which sizes fit this model.",
       "guideLink": ["Compare all hospital beds", "/hospital-beds-sri-lanka.html"]
     }
   },
