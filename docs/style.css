@@ -2012,6 +2012,48 @@ p { color: var(--ink-700); text-wrap: pretty; }
   transition: transform 0.36s var(--ease-out);
 }
 
+/* Phones and tablets: a WhatsApp + Call bar that stays put, in place of the
+   round button, which tucks away while reading. */
+.sheet-list__icon--call { background: var(--teal-500); color: var(--white); }
+.contact-bar { display: none; }
+@media (max-width: 899px) {
+  .whatsapp-fab { display: none; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .contact-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    gap: 8px;
+    padding: 9px calc(12px + env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: var(--blur-bar);
+    backdrop-filter: var(--blur-bar);
+    box-shadow: 0 -0.5px 0 var(--separator);
+  }
+  .contact-bar__btn {
+    flex: 1;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    cursor: pointer;
+    transition: transform var(--dur-press) ease-out;
+  }
+  .contact-bar__btn:active { transform: scale(0.97); }
+  .contact-bar__btn--wa { background: var(--wa); }
+  .contact-bar__btn--call { background: var(--teal-500); }
+}
+
 /* ============================================================
    Toast — drops in under the header, clear of sheets and the thumb zone
    ============================================================ */
