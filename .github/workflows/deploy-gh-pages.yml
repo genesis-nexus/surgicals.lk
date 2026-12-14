@@ -7,6 +7,10 @@ on:
   # access to this repo, so only admins/collaborators can run it, not the public.
   workflow_dispatch: {}
 
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
 permissions:
   contents: read
   pages: write
