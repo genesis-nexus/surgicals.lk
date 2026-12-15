@@ -115,14 +115,11 @@ function buildPage(page, p, cat, siblings, chrome) {
       sku: p.sku,
       description: page.intro,
       image: p.images.map(i => `${SITE}/${i.src}`),
-      brand: { "@type": "Brand", name: "Hettiarachchi Surgicals" },
       offers: {
         "@type": "Offer",
         url,
         priceCurrency: "LKR",
         price: String(p.price),
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
         seller: { "@type": "Organization", name: "Hettiarachchi Surgicals" },
       },
     });
