@@ -2600,10 +2600,55 @@ p { color: var(--ink-700); text-wrap: pretty; }
   }
 }
 
-/* Seasonal offers first on the homepage, ahead of the headline and search.
-   On phones the home layout reorders sections, so keep the offers on top. */
-.offers-first { padding-top: clamp(12px, 2vw, 24px); }
-.offers-first > .offer:last-child { padding-bottom: 0; }
+/* ============================================================
+   Top carousel — offers and featured products, first on the
+   homepage. Each slide is a large panel in the offer style. The
+   paging, swipe and dots come from initHeroSlideshow in script.js.
+   ============================================================ */
+.top-carousel { padding-top: clamp(12px, 2vw, 24px); }
+.top-carousel .hero__viewport {
+  aspect-ratio: auto;
+  background: none;
+  border-radius: var(--radius-xl);
+}
+.top-carousel .hero__slides { height: auto; align-items: stretch; }
+.top-carousel .hero__slide { display: flex; align-items: stretch; height: auto; padding: 0; }
+.top-carousel .offer__hero { flex: 1 1 auto; width: 100%; padding: clamp(24px, 4vw, 48px) clamp(24px, 4.5vw, 64px); }
+.top-carousel .offer__media img { max-height: 480px; }
+.top-carousel .offer__title { font-size: clamp(2.75rem, 1.6rem + 4vw, 4.75rem); }
+.top-carousel .offer__title--long { font-size: clamp(2.5rem, 1.5rem + 2.6vw, 3.5rem); }
+.top-carousel .hero__controls { margin-top: 14px; }
+/* Slides that show an existing promo artwork: keep the artwork's own shape. */
+.promo-slide--banner .offer__media img {
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  margin: 0 auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
+}
+.promo-slide__note {
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #0C2440;
+}
+.offer__subhead {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #0C2440;
+}
+@media (max-width: 899px) {
+  .top-carousel .offer__media img { max-height: 340px; }
+  .promo-slide--banner .offer__media img { max-height: 380px; }
+}
+/* Phones: the home layout reorders sections, so keep the carousel on top. */
 @media (max-width: 560px) {
-  .home-main > .offers-first { order: -2; }
+  .home-main > .top-carousel { order: -2; }
+  .promo-slide--banner .offer__media img { max-height: 300px; }
 }
