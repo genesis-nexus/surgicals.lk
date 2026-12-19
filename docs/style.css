@@ -2586,3 +2586,15 @@ p { color: var(--ink-700); text-wrap: pretty; }
   .offer-tile picture { flex: 0 0 38%; aspect-ratio: 1 / 1; padding: 12px; }
   .offer-tile__body { padding: 16px 20px 16px 4px; }
 }
+
+/* Second offer in a row: photo on the left, so stacked offers alternate. */
+.offer--flip .offer__hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: "media head" "media buy";
+}
+@media (max-width: 899px) {
+  .offer--flip .offer__hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "media" "buy";
+  }
+}
