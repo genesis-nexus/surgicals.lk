@@ -2552,6 +2552,7 @@ p { color: var(--ink-700); text-wrap: pretty; }
   color: var(--white);
   font-size: 0.9375rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .offer__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin-top: 28px; }
 
