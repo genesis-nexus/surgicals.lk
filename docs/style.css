@@ -2599,3 +2599,11 @@ p { color: var(--ink-700); text-wrap: pretty; }
     grid-template-areas: "head" "media" "buy";
   }
 }
+
+/* Seasonal offers first on the homepage, ahead of the headline and search.
+   On phones the home layout reorders sections, so keep the offers on top. */
+.offers-first { padding-top: clamp(12px, 2vw, 24px); }
+.offers-first > .offer:last-child { padding-bottom: 0; }
+@media (max-width: 560px) {
+  .home-main > .offers-first { order: -2; }
+}
