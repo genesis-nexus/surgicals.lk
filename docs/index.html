@@ -286,91 +286,225 @@
 
   <main id="main-content" class="home-main">
 
-    <!-- Seasonal offers go first, ahead of the headline and search. -->
-    <div class="offers-first">
-    <!-- Seasonal offer spotlight. offers.js removes it once data-offer-ends has passed,
-         and while it runs, removes the hero slide that shows this bed at its usual price. -->
-    <section class="offer" id="offer-mg1016-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" aria-labelledby="offer-mg1016-title">
+    <!-- Offers and featured products, first on the page. One carousel (script.js initHeroSlideshow).
+         offers.js removes a dated offer slide once its date passes, and while it runs,
+         removes the slide that shows the same item at its usual price. -->
+    <section class="top-carousel" aria-label="Offers and featured products">
       <div class="container">
-        <div class="offer__hero" data-reveal>
-          <div class="offer__head">
-            <p class="offer__eyebrow">Seasonal offer · 3 function manual</p>
-            <h2 class="offer__title" id="offer-mg1016-title">Hospital bed.</h2>
-            <p class="offer__lede">Hand-crank backrest, knee rest and height.</p>
-          </div>
-          <picture class="offer__media">
-            <source srcset="images/offers/bed-mg1016-offer.webp" type="image/webp">
-            <img src="images/offers/bed-mg1016-offer.jpg" alt="3 function manual hospital bed (MG1016) with side rails, an IV pole and locking castors" width="1200" height="1342" fetchpriority="high" decoding="async">
-          </picture>
-          <div class="offer__buy">
-            <p class="offer__price"><span class="offer__price-cur">Rs.</span>178,000</p>
-            <p class="offer__valid">Valid till 31 December</p>
-            <div class="offer__ctas">
-              <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%203%20Function%20Manual%20Hospital%20Bed%20(MG1016)%20at%20the%20seasonal%20offer%20price%20of%20Rs.%20178%2C000." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
-              <a class="btn btn--lg btn--link" href="/three-function-manual-hospital-bed-mg1016.html">See the bed <span aria-hidden="true">›</span></a>
+        <div class="top-carousel__visual" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Offers and featured products">
+          <div class="hero__viewport">
+            <div class="hero__slides" id="hero-slides" aria-live="off">
+            <div class="hero__slide promo-slide hero__slide--active" id="offer-mg1016-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="1 of 10" aria-hidden="false">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Seasonal offer · 3 function manual</p>
+                <h2 class="offer__title" id="offer-mg1016-title">Hospital bed.</h2>
+                <p class="offer__lede">Hand-crank backrest, knee rest and height.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/offers/bed-mg1016-offer.webp" type="image/webp">
+                <img src="images/offers/bed-mg1016-offer.jpg" alt="3 function manual hospital bed (MG1016) with side rails, an IV pole and locking castors" width="1200" height="1342" fetchpriority="high" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>178,000</p>
+                <p class="offer__valid">Valid till 31 December</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%203%20Function%20Manual%20Hospital%20Bed%20(MG1016)%20at%20the%20seasonal%20offer%20price%20of%20Rs.%20178%2C000." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                  <a class="btn btn--lg btn--link" href="/three-function-manual-hospital-bed-mg1016.html">See the bed <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
             </div>
+            </div>
+            <div class="hero__slide promo-slide" id="offer-wc01-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="2 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Seasonal offer · Adult wheelchair</p>
+                <h2 class="offer__title" id="offer-wc01-title">Wheelchair.</h2>
+                <p class="offer__lede">Folds to fit in a car boot. Leatherette seat, solid tyres.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/offers/wc01-offer.webp" type="image/webp">
+                <img src="images/offers/wc01-offer.jpg" alt="Adult wheelchair (WC01), open and folded, with a chrome steel frame and blue leatherette seat" width="1200" height="739" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>25,000</p>
+                <p class="offer__valid">Valid till 31 December</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Adult%20Wheelchair%20(WC01)%20at%20the%20seasonal%20offer%20price%20of%20Rs.%2025%2C000." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                  <a class="btn btn--lg btn--link" href="/adult-wheelchair-wc01.html">See the wheelchair <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-wc01-seasonal" role="group" aria-roledescription="slide" aria-label="3 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Adult wheelchair</p>
+                <h2 class="offer__title" id="slide-wc01-title">Wheelchair.</h2>
+                <p class="offer__lede">Chrome-plated and foldable.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/mg-wheelchair-promo.webp" type="image/webp">
+                <img src="images/promos/optimized/mg-wheelchair-promo.jpg" alt="MG wheelchair promotion — Rs. 25,500. Chrome-plated foldable wheelchair from Hettiarachchi Surgicals, Sri Lanka." width="1200" height="1607" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>25,500</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Wheelchair%20Promo" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                  <a class="btn btn--lg btn--link" href="/adult-wheelchair-wc01.html">See the wheelchair <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-mg1016-seasonal" role="group" aria-roledescription="slide" aria-label="4 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">3 function manual</p>
+                <h2 class="offer__title" id="slide-mg1016-title">Hospital bed.</h2>
+                <p class="offer__lede">Backrest, knee rest and height by hand crank.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/hospital-bed-promo.webp" type="image/webp">
+                <img src="images/promos/optimized/hospital-bed-promo.jpg" alt="3 function manual hospital bed (MG1016) — Rs. 182,000. Backrest, knee rest and height by hand crank. Hettiarachchi Surgicals, Sri Lanka." width="1200" height="1500" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>182,000</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%203%20Function%20Manual%20Hospital%20Bed%20(MG1016)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                  <a class="btn btn--lg btn--link" href="/three-function-manual-hospital-bed-mg1016.html">See the bed <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="5 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">For new clinics</p>
+                <h2 class="offer__title offer__title--long" id="slide-kit-title">Clinic Starter Kit.</h2>
+                <p class="offer__lede">11 instruments, one kit. Everything a new clinic needs from day one.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/clinic-starter-kit.webp" type="image/webp">
+                <img src="images/promos/optimized/clinic-starter-kit.jpg" alt="Clinic Starter Kit — 11 instruments, Rs. 22,900. Everything a new clinic needs from day one." width="1200" height="1200" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>22,900</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Clinic%20Starter%20Kit%20(Rs.%2022%2C900)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="6 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Surgical instruments</p>
+                <h2 class="offer__title" id="slide-artery-title">Artery forceps.</h2>
+                <p class="offer__lede">Straight jaws for precise control. A critical haemostatic instrument.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/artery-forcep.webp" type="image/webp">
+                <img src="images/promos/optimized/artery-forcep.jpg" alt="Artery Forceps — surgical instrument from Hettiarachchi Surgicals." width="1200" height="1200" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="promo-slide__note">Starting from Rs. 1,600</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Artery%20Forceps" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="7 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Surgical instruments</p>
+                <h2 class="offer__title offer__title--long" id="slide-mosquito-title">Mosquito forceps.</h2>
+                <p class="offer__lede">Curved jaws for fine, precise control of delicate tissue.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/mosquito-forcep.webp" type="image/webp">
+                <img src="images/promos/optimized/mosquito-forcep.jpg" alt="Mosquito Forceps — surgical instrument from Hettiarachchi Surgicals." width="1200" height="1200" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="promo-slide__note">Starting from Rs. 1,600</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Mosquito%20Forceps" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="8 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Surgical instruments</p>
+                <h2 class="offer__title" id="slide-scalpel-title">Scalpel handles.</h2>
+                <p class="offer__lede">No. 3 and No. 4, made to fit all standard sterile blades.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/scalpel-handles.webp" type="image/webp">
+                <img src="images/promos/optimized/scalpel-handles.jpg" alt="Scalpel Handles No. 3 and 4 — surgical instruments from Hettiarachchi Surgicals." width="1200" height="1200" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="promo-slide__note">From Rs. 600 per piece</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Scalpel%20Handles" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="9 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Maxillofacial essentials</p>
+                <h2 class="offer__title offer__title--long" id="slide-titanium-title">Titanium plating.</h2>
+                <p class="offer__lede">Grade 5 titanium plates and screws for facial and jaw surgery.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/promos/optimized/titanium-plating.webp" type="image/webp">
+                <img src="images/promos/optimized/titanium-plating.jpg" alt="Titanium Plating — surgical implant from Hettiarachchi Surgicals." width="1200" height="1200" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="promo-slide__note">Ask us for sizes, sets and a quote</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Titanium%20Plating" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide" role="group" aria-roledescription="slide" aria-label="10 of 10" aria-hidden="true">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">Mobility</p>
+                <h2 class="offer__title offer__title--long" id="slide-wc03-title">Fully functional wheelchair.</h2>
+                <p class="offer__lede">Elevating leg rests and a high backrest for recovery after surgery.</p>
+              </div>
+              <picture class="offer__media">
+                <source srcset="images/new-cat/optimized/fully-functional-wheel-chair-1.webp" type="image/webp">
+                <img src="images/new-cat/optimized/fully-functional-wheel-chair-1.png" alt="Fully functional wheelchair — one of the medical mobility aids from the Hettiarachchi Surgicals catalog" width="1000" height="774" loading="lazy" decoding="async" draggable="false">
+              </picture>
+              <div class="offer__buy">
+                <p class="offer__price"><span class="offer__price-cur">Rs.</span>54,500</p>
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Fully%20Functional%20Wheelchair%20(WC03)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
+                  <a class="btn btn--lg btn--link" href="/fully-functional-wheelchair-wc03.html">See the wheelchair <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+            </div>
+          </div>
+          <div class="hero__controls">
+            <button type="button" class="hero__slide-prev" id="hero-prev" aria-label="Previous slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="hero__slide-dots" id="hero-dots" role="group" aria-label="Choose slide"></div>
+            <button type="button" class="hero__slide-next" id="hero-next" aria-label="Next slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
-        <ul class="offer__tiles" role="list" data-reveal-stagger>
-          <li class="offer-tile" data-reveal>
-            <picture>
-              <source srcset="images/offers/bed-mg1016-cranks.webp" type="image/webp">
-              <img src="images/offers/bed-mg1016-cranks.jpg" alt="Three chrome hand cranks under the foot of the bed" width="900" height="672" loading="lazy" decoding="async">
-            </picture>
-            <div class="offer-tile__body">
-              <h3>Three hand cranks.</h3>
-              <p>Backrest, knee rest and height. Nothing to plug in.</p>
-            </div>
-          </li>
-          <li class="offer-tile" data-reveal>
-            <picture>
-              <source srcset="images/offers/bed-mg1016-boards.webp" type="image/webp">
-              <img src="images/offers/bed-mg1016-boards.jpg" alt="Moulded head board with handle cut-outs" width="900" height="374" loading="lazy" decoding="async">
-            </picture>
-            <div class="offer-tile__body">
-              <h3>Moulded boards.</h3>
-              <p>Handle cut-outs make the bed easy to move.</p>
-            </div>
-          </li>
-          <li class="offer-tile" data-reveal>
-            <picture>
-              <source srcset="images/offers/bed-mg1016-castor.webp" type="image/webp">
-              <img src="images/offers/bed-mg1016-castor.jpg" alt="Locking castor with an on and off brake pedal" width="800" height="880" loading="lazy" decoding="async">
-            </picture>
-            <div class="offer-tile__body">
-              <h3>Locking castors.</h3>
-              <p>Roll it into place, then lock the brake.</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
-
-    <!-- Seasonal offer: Adult Wheelchair WC01. Same rules as the bed offer above. -->
-    <section class="offer offer--flip" id="offer-wc01-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" aria-labelledby="offer-wc01-title">
-      <div class="container">
-        <div class="offer__hero" data-reveal>
-          <div class="offer__head">
-            <p class="offer__eyebrow">Seasonal offer · Adult wheelchair</p>
-            <h2 class="offer__title" id="offer-wc01-title">Wheelchair.</h2>
-            <p class="offer__lede">Folds to fit in a car boot. Leatherette seat, solid tyres.</p>
-          </div>
-          <picture class="offer__media">
-            <source srcset="images/offers/wc01-offer.webp" type="image/webp">
-            <img src="images/offers/wc01-offer.jpg" alt="Adult wheelchair (WC01), open and folded, with a chrome steel frame and blue leatherette seat" width="1200" height="739" loading="lazy" decoding="async">
-          </picture>
-          <div class="offer__buy">
-            <p class="offer__price"><span class="offer__price-cur">Rs.</span>25,000</p>
-            <p class="offer__valid">Valid till 31 December</p>
-            <div class="offer__ctas">
-              <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Adult%20Wheelchair%20(WC01)%20at%20the%20seasonal%20offer%20price%20of%20Rs.%2025%2C000." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>Order on WhatsApp</a>
-              <a class="btn btn--lg btn--link" href="/adult-wheelchair-wc01.html">See the wheelchair <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    </div>
 
     <section class="hero hero--home">
       <div class="container hero__inner">
@@ -412,95 +546,45 @@
             <a href="/surgical-consumables-sri-lanka.html">Surgical consumables</a>
           </nav>
         </div>
-        <div class="hero__visual" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Featured products and promotions">
-          <div class="hero__viewport">
-            <div class="hero__slides" id="hero-slides" aria-live="off">
-              <div class="hero__slide hero__slide--product hero__slide--active" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 8" aria-hidden="false">
-                <picture>
-                  <source srcset="images/new-cat/optimized/fully-functional-wheel-chair-1.webp" type="image/webp">
-                  <img src="images/new-cat/optimized/fully-functional-wheel-chair-1.png" alt="Fully functional wheelchair — one of the medical mobility aids from the Hettiarachchi Surgicals catalog" loading="eager" fetchpriority="high" width="1000" height="774" draggable="false">
-                </picture>
-                <a class="hero__price-tag" href="/?product=WC03#product-WC03" data-focus-sku="WC03">
-                  <span class="hero__price-tag-name">Fully Functional Wheelchair</span>
-                  <span class="hero__price-tag-price">Rs. 54,500</span>
-                  <span class="hero__price-tag-cta">View in catalog</span>
-                </a>
-              </div>
-            <div class="hero__slide hero__slide--promo" data-slide="1" data-offer-replaced-by="offer-wc01-seasonal" role="group" aria-roledescription="slide" aria-label="2 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Wheelchair%20Promo" target="_blank" rel="noopener" class="hero__slide-link" aria-label="MG Wheelchair — Rs. 25,500. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/mg-wheelchair-promo.webp" type="image/webp">
-                  <img src="images/promos/optimized/mg-wheelchair-promo.jpg" alt="MG wheelchair promotion — Rs. 25,500. Chrome-plated foldable wheelchair from Hettiarachchi Surgicals, Sri Lanka." loading="lazy" decoding="async" width="1200" height="1607" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
+      </div>
+    </section>
+
+    <!-- Close-ups of the bed on offer. offers.js removes this with the offer. -->
+    <section class="offer" id="offer-mg1016-details" data-offer-ends="2026-12-31T23:59:59+05:30" aria-labelledby="offer-mg1016-details-title">
+      <div class="container">
+        <h2 class="offer__subhead" id="offer-mg1016-details-title">The hospital bed, up close.</h2>
+        <ul class="offer__tiles" role="list" data-reveal-stagger>
+          <li class="offer-tile" data-reveal>
+            <picture>
+              <source srcset="images/offers/bed-mg1016-cranks.webp" type="image/webp">
+              <img src="images/offers/bed-mg1016-cranks.jpg" alt="Three chrome hand cranks under the foot of the bed" width="900" height="672" loading="lazy" decoding="async">
+            </picture>
+            <div class="offer-tile__body">
+              <h3>Three hand cranks.</h3>
+              <p>Backrest, knee rest and height. Nothing to plug in.</p>
             </div>
-            <div class="hero__slide hero__slide--promo" data-slide="2" data-offer-replaced-by="offer-mg1016-seasonal" role="group" aria-roledescription="slide" aria-label="3 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%203%20Function%20Manual%20Hospital%20Bed%20(MG1016)" target="_blank" rel="noopener" class="hero__slide-link" aria-label="3 Function Manual Hospital Bed — Rs. 182,000. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/hospital-bed-promo.webp" type="image/webp">
-                  <img src="images/promos/optimized/hospital-bed-promo.jpg" alt="3 function manual hospital bed (MG1016) — Rs. 182,000. Backrest, knee rest and height by hand crank. Hettiarachchi Surgicals, Sri Lanka." loading="lazy" decoding="async" width="1200" height="1500" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
+          </li>
+          <li class="offer-tile" data-reveal>
+            <picture>
+              <source srcset="images/offers/bed-mg1016-boards.webp" type="image/webp">
+              <img src="images/offers/bed-mg1016-boards.jpg" alt="Moulded head board with handle cut-outs" width="900" height="374" loading="lazy" decoding="async">
+            </picture>
+            <div class="offer-tile__body">
+              <h3>Moulded boards.</h3>
+              <p>Handle cut-outs make the bed easy to move.</p>
             </div>
-            <div class="hero__slide hero__slide--promo" data-slide="3" role="group" aria-roledescription="slide" aria-label="4 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20the%20Clinic%20Starter%20Kit%20(Rs.%2022%2C900)" target="_blank" rel="noopener" class="hero__slide-link" aria-label="Clinic Starter Kit — Rs. 22,900 for 11 instruments. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/clinic-starter-kit.webp" type="image/webp">
-                  <img src="images/promos/optimized/clinic-starter-kit.jpg" alt="Clinic Starter Kit — 11 instruments, Rs. 22,900. Everything a new clinic needs from day one." loading="lazy" decoding="async" width="1200" height="1200" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
+          </li>
+          <li class="offer-tile" data-reveal>
+            <picture>
+              <source srcset="images/offers/bed-mg1016-castor.webp" type="image/webp">
+              <img src="images/offers/bed-mg1016-castor.jpg" alt="Locking castor with an on and off brake pedal" width="800" height="880" loading="lazy" decoding="async">
+            </picture>
+            <div class="offer-tile__body">
+              <h3>Locking castors.</h3>
+              <p>Roll it into place, then lock the brake.</p>
             </div>
-            <div class="hero__slide hero__slide--promo" data-slide="4" role="group" aria-roledescription="slide" aria-label="5 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Artery%20Forceps" target="_blank" rel="noopener" class="hero__slide-link" aria-label="Artery Forceps — surgical instruments. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/artery-forcep.webp" type="image/webp">
-                  <img src="images/promos/optimized/artery-forcep.jpg" alt="Artery Forceps — surgical instrument from Hettiarachchi Surgicals." loading="lazy" decoding="async" width="1200" height="1200" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
-            </div>
-            <div class="hero__slide hero__slide--promo" data-slide="5" role="group" aria-roledescription="slide" aria-label="6 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Mosquito%20Forceps" target="_blank" rel="noopener" class="hero__slide-link" aria-label="Mosquito Forceps — surgical instruments. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/mosquito-forcep.webp" type="image/webp">
-                  <img src="images/promos/optimized/mosquito-forcep.jpg" alt="Mosquito Forceps — surgical instrument from Hettiarachchi Surgicals." loading="lazy" decoding="async" width="1200" height="1200" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
-            </div>
-            <div class="hero__slide hero__slide--promo" data-slide="6" role="group" aria-roledescription="slide" aria-label="7 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Scalpel%20Handles" target="_blank" rel="noopener" class="hero__slide-link" aria-label="Scalpel Handles — surgical instruments. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/scalpel-handles.webp" type="image/webp">
-                  <img src="images/promos/optimized/scalpel-handles.jpg" alt="Scalpel Handles No. 3 and 4 — surgical instruments from Hettiarachchi Surgicals." loading="lazy" decoding="async" width="1200" height="1200" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
-            </div>
-            <div class="hero__slide hero__slide--promo" data-slide="7" role="group" aria-roledescription="slide" aria-label="8 of 8" aria-hidden="true">
-              <a href="https://wa.me/94719669666?text=Hi%2C%20I%27m%20interested%20in%20Titanium%20Plating" target="_blank" rel="noopener" class="hero__slide-link" aria-label="Titanium Plating — surgical implants. Order on WhatsApp." tabindex="-1">
-                <picture>
-                  <source srcset="images/promos/optimized/titanium-plating.webp" type="image/webp">
-                  <img src="images/promos/optimized/titanium-plating.jpg" alt="Titanium Plating — surgical implant from Hettiarachchi Surgicals." loading="lazy" decoding="async" width="1200" height="1200" draggable="false">
-                </picture>
-                <span class="hero__slide-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg> Order on WhatsApp</span>
-              </a>
-            </div>
-            </div>
-          </div>
-          <div class="hero__controls">
-            <button type="button" class="hero__slide-prev" id="hero-prev" aria-label="Previous slide">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <div class="hero__slide-dots" id="hero-dots" role="group" aria-label="Choose slide"></div>
-            <button type="button" class="hero__slide-next" id="hero-next" aria-label="Next slide">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
