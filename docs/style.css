@@ -2496,3 +2496,93 @@ p { color: var(--ink-700); text-wrap: pretty; }
   .landing-cross-links a { box-shadow: 0 0 0 1px #1D1D1F; }
   .chip--active { box-shadow: none; }
 }
+
+/* ============================================================
+   Offer spotlight — one large, static, dated offer under the hero.
+   Static beats a carousel slide: every visitor sees it, the text is
+   real HTML, and offers.js removes it when its date passes.
+   ============================================================ */
+.offer { padding: 0 0 var(--section-y); }
+.offer__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "head media" "buy media";
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: var(--radius-xl);
+  background: var(--ink-100);
+  overflow: hidden;
+}
+.offer__head { grid-area: head; align-self: end; }
+.offer__media { grid-area: media; display: block; }
+.offer__media img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+.offer__buy { grid-area: buy; align-self: start; }
+.offer__eyebrow { margin: 0; font-size: 1.0625rem; font-weight: 600; color: var(--teal-600); }
+.offer__title {
+  margin: 0.2em 0 0;
+  font-size: clamp(3rem, 1.6rem + 5.2vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #0C2440;
+}
+.offer__lede { margin: 14px 0 0; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); color: var(--ink-500); }
+.offer__price {
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1.8rem + 5.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--teal-500);
+  background: linear-gradient(100deg, var(--teal-500) 0%, #2A56C6 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.offer__price-cur { font-size: 0.42em; letter-spacing: -0.02em; vertical-align: 0.95em; margin-right: 0.18em; }
+.offer__valid {
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: #0C2440;
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.offer__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin-top: 28px; }
+
+.offer__tiles {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.offer-tile { display: flex; flex-direction: column; border-radius: var(--radius-xl); background: var(--ink-100); overflow: hidden; }
+.offer-tile picture { display: block; aspect-ratio: 4 / 3; padding: 20px 20px 0; }
+.offer-tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.offer-tile__body { padding: 10px 24px 26px; }
+.offer-tile h3 { margin: 0; font-size: 1.3125rem; letter-spacing: -0.02em; color: #0C2440; }
+.offer-tile p { margin: 6px 0 0; font-size: 1rem; color: var(--ink-500); }
+
+@media (max-width: 899px) {
+  .offer__hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "media" "buy";
+    row-gap: 20px;
+    text-align: center;
+  }
+  .offer__media img { max-height: 420px; margin: 0 auto; }
+  .offer__ctas { justify-content: center; }
+}
+@media (max-width: 680px) {
+  .offer__tiles { grid-template-columns: minmax(0, 1fr); }
+  .offer-tile { flex-direction: row; align-items: center; }
+  .offer-tile picture { flex: 0 0 38%; aspect-ratio: 1 / 1; padding: 12px; }
+  .offer-tile__body { padding: 16px 20px 16px 4px; }
+}
