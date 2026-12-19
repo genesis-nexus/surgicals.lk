@@ -2600,62 +2600,10 @@ p { color: var(--ink-700); text-wrap: pretty; }
   }
 }
 
-/* ============================================================
-   Promo hero — the dated offers, first on the homepage.
-   Two image-led cards side by side, stacked on a phone, so the
-   offers show before any text. offers.js removes each card when
-   its date passes, and the section once both are gone.
-   ============================================================ */
-.promo-hero { padding: clamp(12px, 2vw, 24px) 0 0; }
-.promo-hero__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.promo-hero__grid > .promo-card:only-child { grid-column: 1 / -1; }
-.promo-card {
-  display: grid;
-  grid-template-rows: auto auto auto auto auto 1fr;
-  text-align: center;
-  padding: clamp(28px, 3.5vw, 48px) clamp(20px, 3vw, 40px) 0;
-  border-radius: var(--radius-xl);
-  background: var(--ink-100);
-  overflow: hidden;
-}
-.promo-card__eyebrow { margin: 0; font-size: 1rem; font-weight: 600; color: var(--teal-600); }
-.promo-card__title {
-  margin: 4px 0 0;
-  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #0C2440;
-}
-.promo-card__price { margin: 12px 0 0; font-size: clamp(2.75rem, 1.6rem + 3.2vw, 4.25rem); }
-.promo-card .offer__valid { justify-self: center; margin-top: 12px; }
-.promo-card__ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 20px; }
-.promo-card__media { display: block; align-self: end; width: 100%; padding-top: 20px; }
-.promo-card__media img {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 24vw, 320px);
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-.offer__subhead {
-  margin: 0;
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: #0C2440;
-}
-@media (max-width: 680px) {
-  .promo-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .promo-card__media img { height: 220px; }
-}
-/* Phones: the offers go first, ahead of the search and popular products
-   that the phone layout above moves up. */
+/* Seasonal offers first on the homepage, ahead of the headline and search.
+   On phones the home layout reorders sections, so keep the offers on top. */
+.offers-first { padding-top: clamp(12px, 2vw, 24px); }
+.offers-first > .offer:last-child { padding-bottom: 0; }
 @media (max-width: 560px) {
-  .home-main > .promo-hero { order: -2; padding-top: 12px; }
-  .promo-card { padding-top: 24px; }
-  .promo-card__title { font-size: 2.25rem; }
-  .promo-card__price { font-size: 2.75rem; }
-  .promo-card__media { padding-top: 12px; }
-  .promo-card__media img { height: 200px; }
+  .home-main > .offers-first { order: -2; }
 }
