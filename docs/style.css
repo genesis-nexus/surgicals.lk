@@ -2636,13 +2636,6 @@ p { color: var(--ink-700); text-wrap: pretty; }
   letter-spacing: -0.035em;
   color: #0C2440;
 }
-.offer__subhead {
-  margin: 0;
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: #0C2440;
-}
 @media (max-width: 899px) {
   .top-carousel .offer__media img { max-height: 340px; }
   .promo-slide--banner .offer__media img { max-height: 380px; }
@@ -2651,4 +2644,30 @@ p { color: var(--ink-700); text-wrap: pretty; }
 @media (max-width: 560px) {
   .home-main > .top-carousel { order: -2; }
   .promo-slide--banner .offer__media img { max-height: 300px; }
+}
+
+/* Carousel slide with the close-ups of the bed on offer. */
+.offer__details {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px) clamp(24px, 4.5vw, 64px);
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--ink-200);
+}
+.offer__details-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+.offer__details-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.offer__details-head .offer__ctas { margin-top: 0; }
+.offer__details .offer__tiles { margin-top: clamp(20px, 3vw, 32px); }
+@media (max-width: 899px) {
+  .offer__details-head { flex-direction: column; align-items: center; text-align: center; }
 }
