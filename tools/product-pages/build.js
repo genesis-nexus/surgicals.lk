@@ -86,6 +86,14 @@ function buildPage(page, p, cat, siblings, chrome) {
   const img = p.images[0];
   const priceText = priced ? rs(p.price) : "Price on request";
 
+  const offerEnd = priced && p.priceValidUntil;
+  const offerEndLabel = offerEnd && new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(offerEnd));
+  const offerNote = offerEnd
+    ? `<p>Seasonal price valid through <time datetime="${esc(offerEnd)}">${offerEndLabel}</time>.</p>`
+    : "";
+
   // Kept near 60 characters so search results show it whole. seoName adds
   // the words people search for ("hospital bed") where the catalog title
   // leaves them out.
@@ -120,6 +128,7 @@ function buildPage(page, p, cat, siblings, chrome) {
         url,
         priceCurrency: "LKR",
         price: String(p.price),
+        ...(offerEnd ? { priceValidUntil: offerEnd } : {}),
         seller: { "@type": "Organization", name: "Hettiarachchi Surgicals" },
       },
     });
@@ -200,7 +209,7 @@ ${ld.map(o => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 
         <div class="hero__content">
           <span class="eyebrow">Code ${esc(p.sku)} · ${esc(page.kicker)}</span>
           <h1>${esc(p.title)}</h1>
-          <p class="product-detail__price${priced ? "" : " product-detail__price--ask"}">${esc(priceText)}</p>
+          <p class="product-detail__price${priced ? "" : " product-detail__price--ask"}">${esc(priceText)}</p>${offerNote}
           <p class="hero__lede">${esc(page.intro)}</p>
           <div class="hero__actions">
             <a href="${esc(waLink(p, url))}" target="_blank" rel="noopener" class="btn btn--whatsapp" data-track-source="product_page">
