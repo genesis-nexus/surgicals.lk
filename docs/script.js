@@ -1312,6 +1312,14 @@ function initHeroSlideshow() {
       dot.classList.toggle("hero__slide-dot--active", i === index);
       if (i === index) dot.setAttribute("aria-current", "true"); else dot.removeAttribute("aria-current");
     });
+    // Slide videos (the season's greeting card) play only while their slide shows,
+    // and never when the visitor asked for reduced motion.
+    slides.forEach((slide, i) => {
+      slide.querySelectorAll("video").forEach(v => {
+        if (i === index && !reduced()) v.play().catch(() => {});
+        else v.pause();
+      });
+    });
     // Lazy slides next to the visible one should be ready before they're swiped in.
     [index - 1, index + 1].forEach(i => {
       const img = slides[i]?.querySelector("img[loading='lazy']");
