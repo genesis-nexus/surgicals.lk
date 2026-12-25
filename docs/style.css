@@ -2640,6 +2640,25 @@ p { color: var(--ink-700); text-wrap: pretty; }
   .top-carousel .offer__media img { max-height: 340px; }
   .promo-slide--banner .offer__media img { max-height: 380px; }
 }
+/* Season's greeting slide: the card is a short looping video, sized like the banners. */
+.promo-slide--greeting .offer__media video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
+  background: #EAF4F3;
+}
+@media (max-width: 899px) {
+  .promo-slide--greeting .offer__media video { max-height: 380px; }
+}
+@media (max-width: 560px) {
+  .promo-slide--greeting .offer__media video { max-height: 300px; }
+}
 /* Phones: the home layout reorders sections, so keep the carousel on top. */
 @media (max-width: 560px) {
   .home-main > .top-carousel { order: -2; }

@@ -294,7 +294,31 @@
         <div class="top-carousel__visual" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Offers and featured products">
           <div class="hero__viewport">
             <div class="hero__slides" id="hero-slides" aria-live="off">
-            <div class="hero__slide promo-slide hero__slide--active" id="offer-mg1016-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="1 of 11" aria-hidden="false">
+            <!-- Season's greetings: an animated card, shown first until 1 January,
+                 then offers.js removes it (data-offer-ends). A short looping video,
+                 because the original GIF was 6.9 MB. -->
+            <div class="hero__slide promo-slide promo-slide--banner promo-slide--greeting hero__slide--active" id="season-greetings-2026" data-offer-ends="2027-01-01T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="1 of 12" aria-hidden="false">
+            <div class="offer__hero">
+              <div class="offer__head">
+                <p class="offer__eyebrow">From all of us at Hettiarachchi Surgicals</p>
+                <h2 class="offer__title offer__title--long" id="slide-greetings-title">Season&rsquo;s greetings.</h2>
+                <p class="offer__lede">Thank you for getting in touch this year. Whenever you or your family need us, we&rsquo;re only a message away.</p>
+              </div>
+              <div class="offer__media">
+                <video class="greeting-card" width="720" height="900" autoplay muted loop playsinline preload="auto" poster="images/seasonal/seasons-greetings-2026.webp" aria-label="Animated Season&rsquo;s Greetings card from Hettiarachchi Surgicals: a stethoscope wreath with hospital beds, wheelchairs and other supplies, and WhatsApp numbers for Colombo and Galle">
+                  <source src="images/seasonal/seasons-greetings-2026.mp4" type="video/mp4">
+                  <img src="images/seasonal/seasons-greetings-2026.jpg" alt="Season&rsquo;s Greetings card from Hettiarachchi Surgicals" width="720" height="900">
+                </video>
+              </div>
+              <div class="offer__buy">
+                <div class="offer__ctas">
+                  <a class="btn btn--lg btn--whatsapp" href="https://wa.me/94719669666" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374A9.86 9.86 0 0 1 2.166 11.89c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>WhatsApp Colombo</a>
+                  <a class="btn btn--lg btn--link" href="https://wa.me/94718208654" target="_blank" rel="noopener">WhatsApp Galle <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="hero__slide promo-slide" id="offer-mg1016-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="2 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Seasonal offer · 3 function manual</p>
@@ -303,7 +327,7 @@
               </div>
               <picture class="offer__media">
                 <source type="image/webp" srcset="images/offers/bed-mg1016-offer-640.webp 640w, images/offers/bed-mg1016-offer.webp 1200w" sizes="(max-width: 899px) 304px, 430px">
-                <img src="images/offers/bed-mg1016-offer.jpg" alt="3 function manual hospital bed (MG1016) with side rails, an IV pole and locking castors" width="1200" height="1342" fetchpriority="high" decoding="async" draggable="false">
+                <img src="images/offers/bed-mg1016-offer.jpg" alt="3 function manual hospital bed (MG1016) with side rails, an IV pole and locking castors" width="1200" height="1342" decoding="async" draggable="false">
               </picture>
               <div class="offer__buy">
                 <p class="offer__price"><span class="offer__price-cur">Rs.</span>178,000</p>
@@ -315,7 +339,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--details" id="offer-mg1016-details" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="2 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--details" id="offer-mg1016-details" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="3 of 12" aria-hidden="true">
             <div class="offer__details">
               <div class="offer__details-head">
                 <div>
@@ -360,7 +384,7 @@
             </ul>
             </div>
             </div>
-            <div class="hero__slide promo-slide" id="offer-wc01-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="3 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide" id="offer-wc01-seasonal" data-offer-ends="2026-12-31T23:59:59+05:30" role="group" aria-roledescription="slide" aria-label="4 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Seasonal offer · Adult wheelchair</p>
@@ -381,7 +405,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-wc01-seasonal" role="group" aria-roledescription="slide" aria-label="4 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-wc01-seasonal" role="group" aria-roledescription="slide" aria-label="5 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Adult wheelchair</p>
@@ -401,7 +425,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-mg1016-seasonal" role="group" aria-roledescription="slide" aria-label="5 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" data-offer-replaced-by="offer-mg1016-seasonal" role="group" aria-roledescription="slide" aria-label="6 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">3 function manual</p>
@@ -421,7 +445,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="6 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="7 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">For new clinics</p>
@@ -440,7 +464,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="7 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="8 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Surgical instruments</p>
@@ -459,7 +483,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="8 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="9 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Surgical instruments</p>
@@ -478,7 +502,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="9 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="10 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Surgical instruments</p>
@@ -497,7 +521,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="10 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide promo-slide--banner" role="group" aria-roledescription="slide" aria-label="11 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Maxillofacial essentials</p>
@@ -516,7 +540,7 @@
               </div>
             </div>
             </div>
-            <div class="hero__slide promo-slide" role="group" aria-roledescription="slide" aria-label="11 of 11" aria-hidden="true">
+            <div class="hero__slide promo-slide" role="group" aria-roledescription="slide" aria-label="12 of 12" aria-hidden="true">
             <div class="offer__hero">
               <div class="offer__head">
                 <p class="offer__eyebrow">Mobility</p>
