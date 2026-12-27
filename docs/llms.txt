@@ -20,12 +20,13 @@ quoted on request.
 - WhatsApp: Colombo +94 71 966 9666, Galle +94 71 820 8654
 - Phone: Galle +94 77 706 8063, Colombo +94 71 924 9267
 - Published prices: Adult Wheelchair (WC01) Rs. 25,000; Commode Wheelchair (WC04) Rs. 40,500;
-  Fully Functional Wheelchair (WC03) Rs. 54,500; Three Function Bed, Manual (MG1016) Rs. 178,000.
+  Fully Functional Wheelchair (WC03) Rs. 54,500; Commode Chair (CO01) Rs. 18,000; Commode Chair
+  with Wheels (CO03) Rs. 21,250; Three Function Bed, Manual (MG1016) Rs. 178,000.
   Other products: price on request.
 
 ## Main pages
 
-- [Homepage](https://surgicals.lk/): full catalog of 79 products with links to every product page.
+- [Homepage](https://surgicals.lk/): full catalog of 77 products with links to every product page.
 - [Wheelchair prices in Sri Lanka](https://surgicals.lk/wheelchairs-sri-lanka.html): manual, functional,
   fully functional and commode wheelchairs, a price table, buying guide and FAQ.
 - [Wheelchair prices, in Sinhala](https://surgicals.lk/wheelchairs-sri-lanka-si.html): the wheelchairs page
@@ -81,16 +82,11 @@ quoted on request.
 - [Recovery Trolley (Stainless Steel)](https://surgicals.lk/recovery-trolley-stainless-steel-mg4019.html): Stainless steel recovery trolley with hydraulic height (code MG4019, price on request)
 - [Patient Transfer Trolley — Open Frame](https://surgicals.lk/patient-transfer-trolley-open-frame-mg4021.html): Open-frame stainless steel trolley with removable top (code MG4021, price on request)
 
-### Mattresses
-
-- [Anti-Decubitus Bubble Mattress](https://surgicals.lk/anti-decubitus-bubble-air-mattress-bd01.html): Bubble air mattress to help prevent pressure sores (code BD01, price on request)
-- [Medtech AB-03 Air Pressure Mattress](https://surgicals.lk/medtech-ab-03-air-pressure-mattress-bd02.html): Medtech AB-03 air pressure mattress (code BD02, price on request)
-
 ### Mobility aids
 
-- [Commode Chair](https://surgicals.lk/commode-chair-co01.html): Commode chair for safe toileting at home or in a ward (code CO01, price on request)
+- [Commode Chair](https://surgicals.lk/commode-chair-co01.html): Commode chair for safe toileting at home or in a ward (code CO01, Rs. 18,000)
 - [High Commode Chair](https://surgicals.lk/high-commode-chair-co02.html): Raised commode chair for easier sitting and standing (code CO02, price on request)
-- [Commode Chair with Wheels](https://surgicals.lk/commode-chair-with-wheels-co03.html): Commode chair with wheels for moving a patient to the bathroom (code CO03, price on request)
+- [Commode Chair with Wheels](https://surgicals.lk/commode-chair-with-wheels-co03.html): Commode chair with wheels for moving a patient to the bathroom (code CO03, Rs. 21,250)
 - [Padded Commode Chair with Wheels](https://surgicals.lk/padded-commode-chair-with-wheels-co04.html): Padded commode chair with wheels for longer sitting (code CO04, price on request)
 - [Toilet Chair](https://surgicals.lk/toilet-chair-co05.html): Toilet chair for safer toileting (code CO05, price on request)
 - [Walking Cane](https://surgicals.lk/walking-cane-cn01.html): Single-point walking cane for light support (code CN01, price on request)

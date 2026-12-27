@@ -22,7 +22,7 @@ const PRODUCT_CATEGORIES = {
 };
 
 // Products surfaced first on the page — the most-requested items.
-const FEATURED_SKUS = ["WC01", "WC03", "SG02", "SG03", "MG1016", "CO03", "CN01", "DM01", "DM07", "DI02", "BD02", "DM02"];
+const FEATURED_SKUS = ["WC01", "WC03", "SG02", "SG03", "MG1016", "CO03", "CN01", "DM01", "DM07", "DI02", "DM02"];
 
 // Search synonym tables. Tokens added to each product's haystack so visitors can find products
 // by category, alternate names, brand names, or related terms — not just the literal title.
@@ -83,8 +83,6 @@ const SKU_KEYWORDS = {
   SU02: ["arm sling", "shoulder sling", "dyna"],
   SU03: ["cervical collar", "neck brace", "neck collar", "soft collar", "dyna"],
   SU04: ["lumbar support", "back brace", "back support", "lumbar belt", "i-m"],
-  BD01: ["bubble mattress", "anti-decubitus", "ripple mattress"],
-  BD02: ["air mattress", "air pressure mattress", "medtech", "ab-03"],
   HC01: ["suction unit", "phlegm suction", "respiratory", "9e-a"],
   HC02: ["facial steamer", "benice", "bns-016"],
   HC03: ["diabetic shoes", "diabetic footwear", "beta", "diabetic sandals"],
@@ -164,9 +162,9 @@ const products = [
   { sku: "WC03", title: "Fully Functional Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["fully-functional-wheel-chair-1", "fully-functional-wheel-chair-2"], price: 54500 },
   { sku: "WC04", title: "Commode Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["commode-wheelchair-angle-1", "commode-wheelchair-angle-2"], price: 40500 },
 
-  { sku: "CO01", title: "Commode Chair", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair"] },
+  { sku: "CO01", title: "Commode Chair", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair"], price: 18000 },
   { sku: "CO02", title: "High Commode Chair", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair-high"] },
-  { sku: "CO03", title: "Commode Chair with Wheels", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair-with-wheel"] },
+  { sku: "CO03", title: "Commode Chair with Wheels", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair-with-wheel"], price: 21250 },
   { sku: "CO04", title: "Padded Commode Chair with Wheels", category: "mobility-aids", folder: "new-cat", bases: ["commode-chair-padded-with-wheel"] },
   { sku: "CO05", title: "Toilet Chair", category: "mobility-aids", folder: "new-cat", bases: ["toilet-chair"] },
 
@@ -195,8 +193,6 @@ const products = [
   { sku: "SU04", title: "I-M Breathable Lumbar Support (4 Stays)", category: "supports", folder: "products", bases: ["IMG_2838 2"] },
 
   // ---- Beds & Mattresses ----
-  { sku: "BD01", title: "Anti-Decubitus Bubble Mattress", category: "beds", folder: "products", bases: ["IMG_2837 2"] },
-  { sku: "BD02", title: "Medtech AB-03 Air Pressure Mattress", category: "beds", folder: "products", bases: ["IMG_2839 2"] },
 
   // ---- Adult Diapers (grouped under Home Care) ----
   { sku: "DI01", title: "Marvel Guard Adult Diapers (Medium, 10pcs)", category: "home-care", folder: "products", bases: ["IMG_2847 2"] },
@@ -518,8 +514,6 @@ const productPagePaths = {
   "SU02": "/dyna-arm-sling-su02.html",
   "SU03": "/dyna-soft-cervical-collar-su03.html",
   "SU04": "/i-m-breathable-lumbar-support-belt-su04.html",
-  "BD01": "/anti-decubitus-bubble-air-mattress-bd01.html",
-  "BD02": "/medtech-ab-03-air-pressure-mattress-bd02.html",
   "DI01": "/marvel-guard-adult-diapers-medium-di01.html",
   "DI02": "/easy-friends-adult-diapers-medium-di02.html",
   "DI03": "/safe-guard-premium-adult-diapers-m-l-di03.html",

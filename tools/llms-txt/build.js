@@ -13,7 +13,7 @@ const SITE = "https://surgicals.lk";
 const { categories, pages } = require(path.join(ROOT, "tools", "product-pages", "pages.json"));
 
 // Only these prices are published on the site. Every other product is quote-based.
-const PRICES = { WC01: "Rs. 25,000", WC03: "Rs. 54,500", WC04: "Rs. 40,500", MG1016: "Rs. 178,000" };
+const PRICES = { WC01: "Rs. 25,000", WC03: "Rs. 54,500", WC04: "Rs. 40,500", CO01: "Rs. 18,000", CO03: "Rs. 21,250", MG1016: "Rs. 178,000" };
 
 const GROUPS = [
   ["wheelchairs", "Wheelchairs"],
@@ -64,7 +64,8 @@ quoted on request.
 - WhatsApp: Colombo +94 71 966 9666, Galle +94 71 820 8654
 - Phone: Galle +94 77 706 8063, Colombo +94 71 924 9267
 - Published prices: Adult Wheelchair (WC01) Rs. 25,000; Commode Wheelchair (WC04) Rs. 40,500;
-  Fully Functional Wheelchair (WC03) Rs. 54,500; Three Function Bed, Manual (MG1016) Rs. 178,000.
+  Fully Functional Wheelchair (WC03) Rs. 54,500; Commode Chair (CO01) Rs. 18,000; Commode Chair
+  with Wheels (CO03) Rs. 21,250; Three Function Bed, Manual (MG1016) Rs. 178,000.
   Other products: price on request.
 
 ## Main pages
