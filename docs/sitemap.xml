@@ -17,7 +17,7 @@
   <!-- Wheelchairs landing page -->
   <url>
     <loc>https://surgicals.lk/wheelchairs-sri-lanka.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -72,7 +72,7 @@
 
   <url>
     <loc>https://surgicals.lk/wheelchairs-sri-lanka-si.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://surgicals.lk/commode-wheelchair-wc04.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://surgicals.lk/commode-chair-co01.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://surgicals.lk/commode-chair-with-wheels-co03.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -492,26 +492,6 @@
     <image:image>
       <image:loc>https://surgicals.lk/images/products/optimized/IMG_2838%202.jpg</image:loc>
       <image:title>I-M Breathable Lumbar Support (4 Stays) (SU04) - Sri Lanka</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://surgicals.lk/anti-decubitus-bubble-air-mattress-bd01.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://surgicals.lk/images/products/optimized/IMG_2837%202.jpg</image:loc>
-      <image:title>Anti-Decubitus Bubble Mattress (BD01) - Sri Lanka</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://surgicals.lk/medtech-ab-03-air-pressure-mattress-bd02.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://surgicals.lk/images/products/optimized/IMG_2839%202.jpg</image:loc>
-      <image:title>Medtech AB-03 Air Pressure Mattress (BD02) - Sri Lanka</image:title>
     </image:image>
   </url>
   <url>
