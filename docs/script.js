@@ -22,7 +22,13 @@ const PRODUCT_CATEGORIES = {
 };
 
 // Products surfaced first on the page — the most-requested items.
-const FEATURED_SKUS = ["WC01", "WC03", "SG02", "SG03", "MG1016", "CO03", "CN01", "DM01", "DM07", "DI02", "DM02"];
+const FEATURED_SKUS = [
+  // Priced products first, so the fast-moving rail shows prices up front.
+  "WC01", "WC04", "WC03", "MG1016", "CO06", "CO01", "CO03",
+  "SI10", "SI04", "SI09", "KT01", "KT02", "KT03", "SI01", "SI02", "SI03", "SI07", "SI08", "SI06", "SI05",
+  // Then the most-requested products that are priced on request.
+  "SG02", "SG03", "CN01", "DM01", "DM07", "DI02", "DM02"
+];
 
 // Search synonym tables. Tokens added to each product's haystack so visitors can find products
 // by category, alternate names, brand names, or related terms — not just the literal title.
