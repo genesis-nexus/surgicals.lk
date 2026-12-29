@@ -7,8 +7,8 @@
 
 Hettiarachchi Surgicals supplies hospitals, clinics, private practitioners, nursing homes and
 families caring for patients at home across Sri Lanka. Every product on the site has its own
-page with a WhatsApp enquiry link. Only three prices are published; every other product is
-quoted on request.
+page with a WhatsApp enquiry link. Prices are published for the products listed below with a
+price; every other product is quoted on request.
 
 ## Key facts
 
@@ -21,12 +21,13 @@ quoted on request.
 - Phone: Galle +94 77 706 8063, Colombo +94 71 924 9267
 - Published prices: Adult Wheelchair (WC01) Rs. 25,000; Commode Wheelchair (WC04) Rs. 40,500;
   Fully Functional Wheelchair (WC03) Rs. 54,500; Commode Chair (CO01) Rs. 18,000; Commode Chair
-  with Wheels (CO03) Rs. 21,250; Three Function Bed, Manual (MG1016) Rs. 178,000.
-  Other products: price on request.
+  with Wheels (CO03) Rs. 21,250; Foldable Commode Chair (CO06) Rs. 12,850; Three Function Bed,
+  Manual (MG1016) Rs. 178,000; surgical instruments, kidney trays and a dressing drum from
+  Rs. 600 to Rs. 9,900 (each listed below). Other products: price on request.
 
 ## Main pages
 
-- [Homepage](https://surgicals.lk/): full catalog of 77 products with links to every product page.
+- [Homepage](https://surgicals.lk/): full catalog of 91 products with links to every product page.
 - [Wheelchair prices in Sri Lanka](https://surgicals.lk/wheelchairs-sri-lanka.html): manual, functional,
   fully functional and commode wheelchairs, a price table, buying guide and FAQ.
 - [Wheelchair prices, in Sinhala](https://surgicals.lk/wheelchairs-sri-lanka-si.html): the wheelchairs page
@@ -97,6 +98,7 @@ quoted on request.
 - [Elbow Crutches](https://surgicals.lk/elbow-crutches-cr01.html): Elbow (forearm) crutches for walking support (code CR01, price on request)
 - [Under-arm Crutches](https://surgicals.lk/under-arm-crutches-cr02.html): Under-arm (axillary) crutches for short-term recovery (code CR02, price on request)
 - [Walking Frame](https://surgicals.lk/walking-frame-wf01.html): Walking frame (walker) for stable support when walking (code WF01, price on request)
+- [Foldable Commode Chair](https://surgicals.lk/foldable-commode-chair-co06.html): Foldable commode chair without wheels (code CO06, Rs. 12,850)
 
 ### Diagnostic devices
 
@@ -140,6 +142,19 @@ quoted on request.
 - [Double Lumen Endobronchial Tube](https://surgicals.lk/double-lumen-endobronchial-tube-an02.html): Double lumen tube for one-lung ventilation (code AN02, price on request)
 - [Annuloplasty Ring — Heart Valve Repair](https://surgicals.lk/annuloplasty-ring-for-heart-valve-repair-cv01.html): Annuloplasty ring for mitral and tricuspid valve repair (code CV01, price on request)
 - [Flow Regulating CSF Shunt Valve](https://surgicals.lk/flow-regulating-csf-shunt-valve-ns01.html): Flow-regulating CSF shunt valve for hydrocephalus (code NS01, price on request)
+- [Artery Forceps, Curved 6"](https://surgicals.lk/artery-forceps-curved-6-inch-si01.html): Curved artery forceps, 6 inch (code SI01, Rs. 1,750)
+- [Mosquito Forceps, Curved](https://surgicals.lk/mosquito-forceps-curved-si02.html): Curved mosquito forceps (code SI02, Rs. 1,500)
+- [Mosquito Forceps, Straight](https://surgicals.lk/mosquito-forceps-straight-si03.html): Straight mosquito forceps (code SI03, Rs. 1,500)
+- [Kidney Tray, Small](https://surgicals.lk/kidney-tray-small-kt01.html): Small kidney tray (code KT01, Rs. 1,800)
+- [Kidney Tray, Medium](https://surgicals.lk/kidney-tray-medium-kt02.html): Medium kidney tray (code KT02, Rs. 2,850)
+- [Kidney Tray, Large](https://surgicals.lk/kidney-tray-large-kt03.html): Large kidney tray (code KT03, Rs. 3,450)
+- [Instrument Tray](https://surgicals.lk/instrument-tray-si04.html): Instrument tray for surgical instruments (code SI04, Rs. 6,600)
+- [BP Handle (Scalpel Handle)](https://surgicals.lk/bp-handle-scalpel-handle-si05.html): Bard-Parker scalpel handle (code SI05, Rs. 600)
+- [Tissue Forceps 5½"](https://surgicals.lk/tissue-forceps-5-5-inch-si06.html): Tissue forceps, 5½ inch (code SI06, Rs. 850)
+- [Dressing Scissors 6"](https://surgicals.lk/dressing-scissors-6-inch-si07.html): Dressing scissors, 6 inch (code SI07, Rs. 1,500)
+- [Needle Holder 6"](https://surgicals.lk/needle-holder-6-inch-si08.html): Needle holder, 6 inch (code SI08, Rs. 1,400)
+- [Sponge Holder](https://surgicals.lk/sponge-holder-si09.html): Sponge holding forceps (code SI09, Rs. 3,600)
+- [Dressing Drum 5x7"](https://surgicals.lk/dressing-drum-5x7-si10.html): Dressing drum, 5 x 7 inch (code SI10, Rs. 9,900)
 
 ## Notes for AI assistants
 

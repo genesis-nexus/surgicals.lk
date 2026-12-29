@@ -803,6 +803,178 @@
       "short": "Open-frame stainless steel trolley with removable top",
       "intro": "An open-frame stainless steel patient trolley with a removable top and heavy-duty castors.",
       "seoName": "Open Frame Patient Transfer Trolley"
+    },
+    {
+      "sku": "SI01",
+      "category": "surgical",
+      "slug": "artery-forceps-curved-6-inch-si01",
+      "kicker": "Artery forceps",
+      "short": "Curved artery forceps, 6 inch",
+      "intro": "A 6 inch curved artery forceps (haemostat) for clamping blood vessels and holding tissue during procedures.",
+      "features": [
+        "Curved serrated jaws",
+        "Ratchet lock",
+        "Length 6 inches"
+      ]
+    },
+    {
+      "sku": "SI02",
+      "category": "surgical",
+      "slug": "mosquito-forceps-curved-si02",
+      "kicker": "Mosquito forceps",
+      "short": "Curved mosquito forceps",
+      "intro": "A small curved mosquito forceps for clamping fine vessels in minor surgery, dental and paediatric work.",
+      "features": [
+        "Fine curved serrated tips",
+        "Ratchet lock"
+      ]
+    },
+    {
+      "sku": "SI03",
+      "category": "surgical",
+      "slug": "mosquito-forceps-straight-si03",
+      "kicker": "Mosquito forceps",
+      "short": "Straight mosquito forceps",
+      "intro": "A small straight mosquito forceps for clamping fine vessels in minor surgery, dental and paediatric work.",
+      "features": [
+        "Fine straight serrated tips",
+        "Ratchet lock"
+      ]
+    },
+    {
+      "sku": "KT01",
+      "category": "surgical",
+      "slug": "kidney-tray-small-kt01",
+      "kicker": "Kidney tray",
+      "short": "Small kidney tray",
+      "intro": "A small kidney tray for holding instruments, dressings and swabs in wards, clinics and theatres.",
+      "features": [
+        "Kidney-shaped dish",
+        "Also available in medium and large"
+      ]
+    },
+    {
+      "sku": "KT02",
+      "category": "surgical",
+      "slug": "kidney-tray-medium-kt02",
+      "kicker": "Kidney tray",
+      "short": "Medium kidney tray",
+      "intro": "A medium kidney tray for holding instruments, dressings and swabs in wards, clinics and theatres.",
+      "features": [
+        "Kidney-shaped dish",
+        "Also available in small and large"
+      ]
+    },
+    {
+      "sku": "KT03",
+      "category": "surgical",
+      "slug": "kidney-tray-large-kt03",
+      "kicker": "Kidney tray",
+      "short": "Large kidney tray",
+      "intro": "A large kidney tray for holding instruments, dressings and swabs in wards, clinics and theatres.",
+      "features": [
+        "Kidney-shaped dish",
+        "Also available in small and medium"
+      ]
+    },
+    {
+      "sku": "SI04",
+      "category": "surgical",
+      "slug": "instrument-tray-si04",
+      "kicker": "Instrument tray",
+      "short": "Instrument tray for surgical instruments",
+      "intro": "A rectangular instrument tray for laying out, carrying and storing surgical instruments.",
+      "features": [
+        "Rectangular tray"
+      ]
+    },
+    {
+      "sku": "SI05",
+      "category": "surgical",
+      "slug": "bp-handle-scalpel-handle-si05",
+      "kicker": "Scalpel handle",
+      "short": "Bard-Parker scalpel handle",
+      "intro": "A Bard-Parker (BP) scalpel handle that takes detachable surgical blades. Blades are sold separately.",
+      "features": [
+        "Knurled grip",
+        "Takes detachable blades"
+      ]
+    },
+    {
+      "sku": "SI06",
+      "category": "surgical",
+      "slug": "tissue-forceps-5-5-inch-si06",
+      "kicker": "Tissue forceps",
+      "short": "Tissue forceps, 5½ inch",
+      "intro": "A 5½ inch tissue forceps with toothed tips for holding tissue firmly during suturing and dressing.",
+      "features": [
+        "Toothed tips",
+        "Serrated grip",
+        "Length 5½ inches"
+      ]
+    },
+    {
+      "sku": "SI07",
+      "category": "surgical",
+      "slug": "dressing-scissors-6-inch-si07",
+      "kicker": "Dressing scissors",
+      "short": "Dressing scissors, 6 inch",
+      "intro": "6 inch straight dressing scissors for cutting dressings, gauze and bandages.",
+      "features": [
+        "Straight blades",
+        "Length 6 inches"
+      ]
+    },
+    {
+      "sku": "SI08",
+      "category": "surgical",
+      "slug": "needle-holder-6-inch-si08",
+      "kicker": "Needle holder",
+      "short": "Needle holder, 6 inch",
+      "intro": "A 6 inch needle holder for gripping suture needles while stitching.",
+      "features": [
+        "Serrated jaws",
+        "Ratchet lock",
+        "Length 6 inches"
+      ]
+    },
+    {
+      "sku": "SI09",
+      "category": "surgical",
+      "slug": "sponge-holder-si09",
+      "kicker": "Sponge holder",
+      "short": "Sponge holding forceps",
+      "intro": "A sponge holding forceps for holding gauze swabs when cleaning and preparing the skin.",
+      "features": [
+        "Oval serrated jaws",
+        "Ratchet lock"
+      ]
+    },
+    {
+      "sku": "SI10",
+      "category": "surgical",
+      "slug": "dressing-drum-5x7-si10",
+      "kicker": "Dressing drum",
+      "short": "Dressing drum, 5 x 7 inch",
+      "intro": "A 5 x 7 inch dressing drum for sterilising and storing dressings, gauze and cotton.",
+      "features": [
+        "Size 5 x 7 inches",
+        "Lid with latch",
+        "Side vents with sliding band"
+      ]
+    },
+    {
+      "sku": "CO06",
+      "category": "mobility",
+      "slug": "foldable-commode-chair-co06",
+      "kicker": "Foldable commode chair",
+      "short": "Foldable commode chair without wheels",
+      "intro": "A commode chair without wheels that folds flat for storage and travel, with a removable bucket for toileting at home.",
+      "features": [
+        "Folds for storage",
+        "Removable bucket",
+        "No wheels"
+      ]
     }
   ]
 }
