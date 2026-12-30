@@ -673,6 +673,20 @@
       "intro": "TexStretch rehabilitation bands and accessories for exercise and physiotherapy."
     },
     {
+      "sku": "BD03",
+      "category": "homecare",
+      "slug": "best-care-air-mattress-bd03",
+      "kicker": "Anti-bedsore air mattress",
+      "short": "Best Care anti-bedsore air mattress with pump",
+      "intro": "A Best Care air mattress with an electric pump, laid over the bed's own mattress to help relieve pressure for bedridden patients at home or in hospital.",
+      "features": [
+        "Electric air pump included",
+        "Air cells to help relieve pressure",
+        "Goes over a standard bed mattress"
+      ],
+      "seoName": "Best Care Air Mattress"
+    },
+    {
       "sku": "MG2010",
       "category": "furniture",
       "slug": "gynecological-bed-mg2010",

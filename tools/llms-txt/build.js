@@ -15,7 +15,7 @@ const { categories, pages } = require(path.join(ROOT, "tools", "product-pages", 
 // Only these prices are published on the site. Every other product is quote-based.
 const PRICES = {
   WC01: "Rs. 25,000", WC03: "Rs. 54,500", WC04: "Rs. 40,500", CO01: "Rs. 18,000", CO03: "Rs. 21,250",
-  CO06: "Rs. 12,850", MG1016: "Rs. 178,000", SI01: "Rs. 1,750", SI02: "Rs. 1,500", SI03: "Rs. 1,500",
+  CO06: "Rs. 12,850", BD03: "Rs. 11,500", MG1016: "Rs. 178,000", SI01: "Rs. 1,750", SI02: "Rs. 1,500", SI03: "Rs. 1,500",
   KT01: "Rs. 1,800", KT02: "Rs. 2,850", KT03: "Rs. 3,450", SI04: "Rs. 6,600", SI05: "Rs. 600",
   SI06: "Rs. 850", SI07: "Rs. 1,500", SI08: "Rs. 1,400", SI09: "Rs. 3,600", SI10: "Rs. 9,900",
 };
@@ -70,7 +70,8 @@ price; every other product is quoted on request.
 - Phone: Galle +94 77 706 8063, Colombo +94 71 924 9267
 - Published prices: Adult Wheelchair (WC01) Rs. 25,000; Commode Wheelchair (WC04) Rs. 40,500;
   Fully Functional Wheelchair (WC03) Rs. 54,500; Commode Chair (CO01) Rs. 18,000; Commode Chair
-  with Wheels (CO03) Rs. 21,250; Foldable Commode Chair (CO06) Rs. 12,850; Three Function Bed,
+  with Wheels (CO03) Rs. 21,250; Foldable Commode Chair (CO06) Rs. 12,850; Best Care Air Mattress
+  with Pump (BD03) Rs. 11,500; Three Function Bed,
   Manual (MG1016) Rs. 178,000; surgical instruments, kidney trays and a dressing drum from
   Rs. 600 to Rs. 9,900 (each listed below). Other products: price on request.
 

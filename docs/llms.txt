@@ -21,13 +21,14 @@ price; every other product is quoted on request.
 - Phone: Galle +94 77 706 8063, Colombo +94 71 924 9267
 - Published prices: Adult Wheelchair (WC01) Rs. 25,000; Commode Wheelchair (WC04) Rs. 40,500;
   Fully Functional Wheelchair (WC03) Rs. 54,500; Commode Chair (CO01) Rs. 18,000; Commode Chair
-  with Wheels (CO03) Rs. 21,250; Foldable Commode Chair (CO06) Rs. 12,850; Three Function Bed,
+  with Wheels (CO03) Rs. 21,250; Foldable Commode Chair (CO06) Rs. 12,850; Best Care Air Mattress
+  with Pump (BD03) Rs. 11,500; Three Function Bed,
   Manual (MG1016) Rs. 178,000; surgical instruments, kidney trays and a dressing drum from
   Rs. 600 to Rs. 9,900 (each listed below). Other products: price on request.
 
 ## Main pages
 
-- [Homepage](https://surgicals.lk/): full catalog of 91 products with links to every product page.
+- [Homepage](https://surgicals.lk/): full catalog of 92 products with links to every product page.
 - [Wheelchair prices in Sri Lanka](https://surgicals.lk/wheelchairs-sri-lanka.html): manual, functional,
   fully functional and commode wheelchairs, a price table, buying guide and FAQ.
 - [Wheelchair prices, in Sinhala](https://surgicals.lk/wheelchairs-sri-lanka-si.html): the wheelchairs page
@@ -127,6 +128,7 @@ price; every other product is quoted on request.
 - [Benice Facial Steamer (BNS-016)](https://surgicals.lk/benice-facial-steamer-bns-016-hc02.html): Benice BNS-016 facial steamer (code HC02, price on request)
 - [Beta Diabetic Footwear](https://surgicals.lk/beta-diabetic-footwear-hc03.html): Beta footwear designed for diabetic feet (code HC03, price on request)
 - [TexStretch Rehabilitation Bands & Accessories](https://surgicals.lk/texstretch-resistance-bands-hc04.html): TexStretch rehabilitation bands and accessories (code HC04, price on request)
+- [Best Care Anti-Bedsore Air Mattress with Pump](https://surgicals.lk/best-care-air-mattress-bd03.html): Best Care anti-bedsore air mattress with pump (code BD03, Rs. 11,500)
 
 ### Surgical consumables and instruments
 
