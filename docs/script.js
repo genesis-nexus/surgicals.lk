@@ -24,7 +24,7 @@ const PRODUCT_CATEGORIES = {
 // Products surfaced first on the page — the most-requested items.
 const FEATURED_SKUS = [
   // Priced products first, so the fast-moving rail shows prices up front.
-  "WC01", "WC04", "WC03", "MG1016", "CO06", "CO01", "CO03",
+  "WC01", "WC04", "WC03", "MG1016", "CO06", "CO01", "CO03", "BD03",
   "SI10", "SI04", "SI09", "KT01", "KT02", "KT03", "SI01", "SI02", "SI03", "SI07", "SI08", "SI06", "SI05",
   // Then the most-requested products that are priced on request.
   "SG02", "SG03", "CN01", "DM01", "DM07", "DI02", "DM02"
@@ -165,7 +165,7 @@ const FURNITURE_SPECS = {
 // [primary, alt] for multi-angle products that should cross-fade on hover.
 const products = [
   // ---- Mobility Aids (docs/images/new-cat) ----
-  { sku: "WC01", title: "Adult Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["adult-wheel-chair"], price: 25000, priceValidUntil: "2026-12-31", isNew: true, features: ["Detachable footrest option available"] },
+  { sku: "WC01", title: "Adult Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["adult-wheel-chair"], price: 25000, priceValidUntil: "2027-01-31", isNew: true, features: ["Detachable footrest option available"] },
   { sku: "WC02", title: "Functional Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["functional-wheel-chair-1", "functional-wheel-chair-2"] },
   { sku: "WC03", title: "Fully Functional Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["fully-functional-wheel-chair-1", "fully-functional-wheel-chair-2"], price: 54500 },
   { sku: "WC04", title: "Commode Wheelchair", category: "mobility-aids", folder: "new-cat", bases: ["commode-wheelchair-angle-1", "commode-wheelchair-angle-2"], price: 40500 },
@@ -245,6 +245,7 @@ const products = [
   { sku: "HC02", title: "Benice Facial Steamer (BNS-016)", category: "home-care", folder: "products", bases: ["IMG_2841 2", "IMG_2842 2"] },
   { sku: "HC03", title: "Beta Diabetic Footwear", category: "home-care", folder: "products", bases: ["IMG_2852 2"] },
   { sku: "HC04", title: "TexStretch Rehabilitation Bands & Accessories", category: "home-care", folder: "products", bases: ["IMG_2854 2"] },
+  { sku: "BD03", title: "Best Care Anti-Bedsore Air Mattress with Pump", category: "home-care", folder: "new-cat", bases: ["air-mattress-best-care"], price: 11500, isNew: true },
 
   // ---- Hospital Furniture (MG range — beds, exam tables, trolleys) ----
   { sku: "MG1010", title: "Two Function Bed", category: "furniture", folder: "furniture", bases: ["mg-1010"] },
@@ -253,7 +254,7 @@ const products = [
   { sku: "MG1013", title: "Two Function Bed — Home Use", category: "furniture", folder: "furniture", bases: ["mg-1013"] },
   { sku: "MG1014", title: "Head Adjustable Bed (Stainless Steel)", category: "furniture", folder: "furniture", bases: ["mg-1014"] },
   { sku: "MG1015", title: "Patient Bed — Basic", category: "furniture", folder: "furniture", bases: ["mg-1015"] },
-  { sku: "MG1016", title: "Three Function Bed — Manual", category: "furniture", folder: "furniture", bases: ["mg-1016"], price: 178000, priceValidUntil: "2026-12-31" },
+  { sku: "MG1016", title: "Three Function Bed — Manual", category: "furniture", folder: "furniture", bases: ["mg-1016"], price: 178000, priceValidUntil: "2027-01-31" },
   { sku: "MG1017", title: "Five Function Bed — Hydraulic", category: "furniture", folder: "furniture", bases: ["mg-1017"] },
   { sku: "MG1018", title: "Two Function Bed — Classic", category: "furniture", folder: "furniture", bases: ["mg-1018"] },
   { sku: "MG1019", title: "Head Adjustable Bed — Classic", category: "furniture", folder: "furniture", bases: ["mg-1019"] },
@@ -557,6 +558,7 @@ const productPagePaths = {
   "HC02": "/benice-facial-steamer-bns-016-hc02.html",
   "HC03": "/beta-diabetic-footwear-hc03.html",
   "HC04": "/texstretch-resistance-bands-hc04.html",
+  "BD03": "/best-care-air-mattress-bd03.html",
   "MG2010": "/gynecological-bed-mg2010.html",
   "MG2011": "/tilt-bed-mg2011.html",
   "MG2012": "/examination-bed-mg2012.html",
