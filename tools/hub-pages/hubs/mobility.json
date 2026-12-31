@@ -1,0 +1,109 @@
+{
+  "slug": "mobility-aids-sri-lanka",
+  "crumb": "Mobility aids",
+  "eyebrow": "Mobility aids & prices",
+  "h1": "Mobility aids in Sri Lanka: canes, crutches, walkers and commode chairs",
+  "title": "Mobility Aids in Sri Lanka | Canes, Crutches, Walkers, Commodes",
+  "description": "Walking canes, quad and tripod canes, elbow and under-arm crutches, walking frames, commode chairs and toilet chairs from our Galle showroom, delivered island-wide.",
+  "lede": "Fourteen walking aids and commode chairs, with the difference between the models written out so you can pick before you message us.",
+  "waText": "Hi, I'd like help choosing a mobility aid (walking aid or commode chair).",
+  "itemListName": "Mobility aids available from Hettiarachchi Surgicals",
+  "groups": [
+    {
+      "id": "walking-aids",
+      "eyebrow": "Canes, crutches and walkers",
+      "h2": "Walking aids and prices",
+      "subtitle": "Canes, crutches and frames for balance and weight-bearing support. Prices are shown where we publish them; the rest are quoted on WhatsApp.",
+      "skus": [
+        "CN01",
+        "CN02",
+        "CN03",
+        "CN04",
+        "CN05",
+        "CR01",
+        "CR02",
+        "WF01"
+      ],
+      "shorts": {
+        "CN01": "Single-point cane, standard handle",
+        "CN02": "Curved (crook) handle",
+        "CN03": "Shaped (anatomic) handle",
+        "CN04": "Four-point base, stands on its own",
+        "CN05": "Three-point base",
+        "CR01": "Forearm support, for longer-term use",
+        "CR02": "Fits under the arm, for shorter-term use",
+        "WF01": "Frame for the most support while walking"
+      }
+    },
+    {
+      "id": "commode-chairs",
+      "eyebrow": "Commode & toilet chairs",
+      "h2": "Commode chairs and toilet chairs",
+      "subtitle": "For bedside toileting when a bathroom is out of reach, or a raised seat over an existing toilet.",
+      "skus": [
+        "CO01",
+        "CO02",
+        "CO03",
+        "CO04",
+        "CO05",
+        "CO06"
+      ],
+      "shorts": {
+        "CO01": "Standard commode chair, no wheels",
+        "CO02": "Higher seat, easier to stand up from",
+        "CO03": "On castors, moved by one person",
+        "CO04": "Padded seat, on wheels",
+        "CO05": "Toilet chair",
+        "CO06": "Folds flat for storage and travel"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "eyebrow": "Choosing a walking aid",
+      "h2": "How much support does the person actually need?",
+      "paragraphs": [
+        "A single-point cane is the lightest option: it widens the base of support a little and takes some load off one side. The curved-handle and shaped-handle canes are the same idea with a different grip, and the choice between them is mostly about what feels secure in the hand.",
+        "Tripod and quad canes add feet that spread out, so the cane stands up on its own when it is let go and gives more stability than a single point. They are heavier and slower to swing forward, which matters on stairs and in tight rooms.",
+        "Crutches take weight off a leg rather than just steadying it. Elbow crutches are held by a cuff around the forearm and suit longer use; under-arm crutches sit in the armpit and are usually for a shorter recovery. A walking frame is the most stable of the group, but the person has to be able to lift and place it with both hands.",
+        "Fitting matters more than the model. For a cane, the handle usually sits at the crease of the wrist when the person stands with their arm relaxed. For crutches, the hand grips sit at roughly the same height. Our team can confirm sizes on WhatsApp if you send the person's height."
+      ]
+    },
+    {
+      "eyebrow": "Commode chairs",
+      "h2": "Commode chair, toilet chair, or a commode wheelchair?",
+      "paragraphs": [
+        "A commode chair is a chair with a removable pan, used beside the bed when walking to a bathroom is difficult or unsafe overnight. A toilet chair is the same idea for use over an existing toilet seat, where the aim is a higher, steadier seat rather than a portable pan.",
+        "Wheels change who can use it. A chair on castors can be pushed to the bedside by one person, but it should be braked before the person sits or stands. The padded model is the one to ask about when the person sits for long stretches.",
+        "If the person also needs to be moved around the house or outside, a commode wheelchair (WC04) does both jobs in one frame. It is on our wheelchair page, and it is the model most families end up choosing when the same chair has to travel."
+      ]
+    }
+  ],
+  "faqHeading": "Frequently asked questions about mobility aids in Sri Lanka",
+  "faq": [
+    {
+      "q": "Do you deliver mobility aids outside Galle?",
+      "a": "Yes. We deliver island-wide, including Colombo, and orders are taken on WhatsApp. Send the model code and your delivery location and we reply the same business day with a quotation that includes delivery."
+    },
+    {
+      "q": "Which walking aid is right for an elderly parent?",
+      "a": "It depends on balance, grip strength and whether a leg can take weight. A single-point cane suits mild unsteadiness; a quad cane or walking frame suits more. Tell us on WhatsApp what the person can manage and we will point you to the right model rather than the most expensive one."
+    },
+    {
+      "q": "Are the canes and crutches adjustable?",
+      "a": "Send the person's height with your enquiry and we will confirm the adjustment range of the model you are considering before you order."
+    },
+    {
+      "q": "Can I buy a single cane or one pair of crutches?",
+      "a": "Yes. Crutches are supplied as a pair, and canes individually. There is no minimum order for retail purchases."
+    },
+    {
+      "q": "Do you supply hospitals and nursing homes?",
+      "a": "Yes. We quote for multi-item institutional orders with a stamped quotation, and we handle BR, VAT and SVAT for tenders. Send the item list and quantities on WhatsApp."
+    }
+  ],
+  "ctaEyebrow": "Order a mobility aid",
+  "ctaHeading": "Tell us who it is for and we will pick the right model.",
+  "ctaBody": "Message us with the person's height, what they can manage on their own, and your delivery location. We reply the same business day with the model, the price and delivery.",
+  "heroImageSku": "CR02"
+}
