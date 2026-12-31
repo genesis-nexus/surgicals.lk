@@ -98,9 +98,13 @@ function buildPage(page, p, cat, siblings, chrome) {
   // the words people search for ("hospital bed") where the catalog title
   // leaves them out.
   const name = page.seoName || p.title;
-  const title = priced
-    ? `${name}: ${rs(p.price)} in Sri Lanka`
-    : `${name} (${p.sku}) Price in Sri Lanka`;
+  // Unpriced pages used to promise "Price in Sri Lanka" and then answer "price
+  // on request" — the page told the searcher nothing they had come for, and the
+  // title read as a bait. Say "price on request" in the title instead, and drop
+  // the code (then the country) when the title would run past a search result.
+  let title = priced ? `${name}: ${rs(p.price)} in Sri Lanka` : `${name} (${p.sku}) Price on Request | Sri Lanka`;
+  if (!priced && title.length > 60) title = `${name} Price on Request | Sri Lanka`;
+  if (title.length > 65) title = `${name} | Price on Request`;
   const description = `${page.kicker} ${p.sku}: ${page.short}. `
     + (priced ? `${rs(p.price)}. ` : "Ask for the price on WhatsApp. ")
     + "Galle showroom, island-wide delivery in Sri Lanka.";
