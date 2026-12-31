@@ -5,7 +5,7 @@
   "h1": "Adult diapers, oxygen masks and home-care supplies in Sri Lanka",
   "title": "Adult Diapers & Home-Care Supplies in Sri Lanka | Hettiarachchi",
   "description": "Adult diapers, an anti-bedsore air mattress, a portable suction unit, nasal oxygen cannulas, nebulizer masks and recovery aids, delivered island-wide from Galle.",
-  "lede": "The supplies families order again and again when someone is being cared for at home, with the sizes and the recurring costs written out.",
+  "lede": "The supplies families order again and again when someone is being cared for at home, with the sizes we list and what to check before you order.",
   "waText": "Hi, I'd like a price for home-care supplies (adult diapers, mattress, suction unit or oxygen accessories).",
   "itemListName": "Home-care supplies available from Hettiarachchi Surgicals",
   "groups": [
@@ -65,24 +65,24 @@
       "eyebrow": "Buying diapers",
       "h2": "Sizing and the cost that repeats every month",
       "paragraphs": [
-        "Adult diapers are chosen on waist or hip measurement, not on clothing size, and the medium/large range covers the people who sit between the two standard sizes. If the person is between sizes, take the larger one: a diaper that is too tight leaks at the leg cuffs, which is the complaint we hear most.",
+        "Adult diapers are chosen on waist or hip measurement, not on clothing size, and the medium/large range covers the people who sit between the two standard sizes. If the person is between sizes, take the larger one, because a diaper that is too tight can leak at the leg cuffs.",
         "Unlike a mattress or a suction unit, diapers are a monthly cost rather than a one-off. It is worth ordering by the pack and telling us roughly how many packs are used a week, so the quantity and the delivery can be arranged around that instead of one pack at a time.",
-        "We keep three ranges so that there is an option at more than one price point: Marvel Guard and Easy Friends in medium, and Safe Guard Premium in medium/large."
+        "We list three ranges: Marvel Guard and Easy Friends in medium, and Safe Guard Premium in medium/large."
       ]
     },
     {
       "eyebrow": "Pressure relief",
       "h2": "When an anti-bedsore mattress is worth it",
       "paragraphs": [
-        "A static mattress is fine for someone who turns over in their sleep. An alternating-pressure air mattress (BD03) is for the person who cannot reposition themselves, or who is already showing reddened skin over the heels, hips or lower back. It runs from a small pump and cycles pressure across the cells.",
-        "The mattress is Rs. 11,500 with the pump. Tell us the bed it is going on — a hospital bed and a home bed take different sizes — and we will confirm the fit before you order."
+        "A static mattress is fine for someone who turns over in their sleep. The Best Care anti-bedsore air mattress (BD03) is for someone who spends long periods in bed and cannot easily reposition themselves. It has air cells filled by an electric pump, and it goes over the bed's own mattress. If the skin is already red or broken, ask the doctor or nurse treating the person first.",
+        "The mattress is {{price:BD03}} with the pump. Tell us the size of the bed it is going on and we will confirm the fit before you order."
       ]
     },
     {
       "eyebrow": "Suction at home",
       "h2": "A portable suction unit, and who should be shown how to use it",
       "paragraphs": [
-        "The 9E-A portable phlegm suction unit is battery-capable and is the model families ask for when a patient comes home with a tracheostomy or needs help clearing secretions. It is a clinical device: a nurse or the discharging hospital should show the carer how to set the pressure and how to clean the tubing before it is used at home.",
+        "The 9E-A portable phlegm suction unit is for clearing phlegm and secretions at home or in a clinic. Check the power supply with us before you order, especially if it has to work through a power cut or away from home. It is a clinical device: a nurse or the discharging hospital should show the carer how to set the pressure and how to clean the tubing before it is used at home.",
         "We supply the unit; the catheter sizes and the cleaning routine come from the treating team. If you are ordering for a discharge, send us the ward's list and we will quote the unit together with the consumables it needs."
       ]
     }
@@ -99,19 +99,19 @@
     },
     {
       "q": "Does the air mattress include the pump?",
-      "a": "Yes, the Best Care anti-bedsore air mattress (BD03) is Rs. 11,500 including its pump. Tell us the bed size when you order so we confirm the fit."
+      "a": "Yes, the Best Care anti-bedsore air mattress (BD03) is {{price:BD03}} including its pump. Tell us the bed size when you order so we confirm the fit."
     },
     {
       "q": "Do the oxygen cannulas and nebulizer masks fit standard machines?",
-      "a": "The nasal cannula and the nebulizer mask kit both use universal connectors and about two metres of tubing, which fits standard concentrators and compressors. Send the model of your machine if you are unsure."
+      "a": "The nasal cannula has a universal connector for oxygen concentrators and cylinders, and the nebulizer mask kit fits standard nebulizer compressors. Both come with about two metres of tubing. Send the model of your machine if you are unsure."
     },
     {
       "q": "Can you supply a nursing home or a ward in bulk?",
-      "a": "Yes. We quote multi-item orders with a stamped quotation and handle BR, VAT and SVAT for tenders. Send the item list and monthly quantities on WhatsApp."
+      "a": "Yes. We quote multi-item orders with a stamped quotation. Send the item list and monthly quantities on WhatsApp."
     }
   ],
   "ctaEyebrow": "Order home-care supplies",
   "ctaHeading": "Tell us what is running out and we will quote it today.",
-  "ctaBody": "Message us with the items, the quantity and your delivery location. We reply the same business day with the price and the delivery, and we can set up a repeat order for consumables.",
+  "ctaBody": "Message us with the items, the quantity and your delivery location. We reply the same business day with the price and the delivery.",
   "heroImageSku": "BD03"
 }

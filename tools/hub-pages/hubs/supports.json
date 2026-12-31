@@ -1,11 +1,11 @@
 {
   "slug": "supports-braces-sri-lanka",
   "crumb": "Supports & braces",
-  "eyebrow": "Supports, braces & prices",
+  "eyebrow": "Supports and braces",
   "h1": "Supports and braces in Sri Lanka: cervical collars, slings and lumbar belts",
   "title": "Supports & Braces in Sri Lanka | Cervical Collars, Slings, Belts",
   "description": "DYNA clavicle braces and arm slings, soft cervical collars and breathable lumbar support belts from our Galle showroom, delivered island-wide in Sri Lanka.",
-  "lede": "The DYNA and I-M supports we stock, with the measurement each one is chosen on so the first fit is usually the right one.",
+  "lede": "The DYNA and I-M supports we stock, with the measurement each one is chosen on.",
   "waText": "Hi, I'd like a price for a support or brace (cervical collar, arm sling, clavicle brace or lumbar belt).",
   "itemListName": "Supports and braces available from Hettiarachchi Surgicals",
   "groups": [
@@ -13,14 +13,14 @@
       "id": "neck-shoulder",
       "eyebrow": "Neck and shoulder",
       "h2": "Cervical collars, clavicle braces and arm slings",
-      "subtitle": "Soft collars for neck support, a figure-of-eight brace for the collarbone, and slings for the arm. Prices are shown where we publish them.",
+      "subtitle": "Soft collars for neck support, a figure-of-eight brace for the collarbone, and slings for the arm. Ask on WhatsApp for the current price.",
       "skus": [
         "SU03",
         "SU01",
         "SU02"
       ],
       "shorts": {
-        "SU03": "Soft foam collar, DYNA",
+        "SU03": "Soft collar, DYNA",
         "SU01": "Figure-of-eight brace for the collarbone",
         "SU02": "Arm sling, DYNA"
       }
@@ -29,7 +29,7 @@
       "id": "back",
       "eyebrow": "Lower back",
       "h2": "Lumbar support belts",
-      "subtitle": "Breathable belts with stays for support during lifting, driving and long days on the feet.",
+      "subtitle": "A breathable belt with four stays, for support during work and daily activities.",
       "skus": [
         "SU04"
       ],
@@ -45,7 +45,7 @@
       "paragraphs": [
         "A cervical collar is sized on neck circumference and, for some models, neck height. A collar that is too loose does not hold the neck; one that is too tight is uncomfortable enough that people stop wearing it. Send the measurement in centimetres and we will confirm the size before you pay.",
         "An arm sling is chosen on forearm length and on which arm is affected, because the strap runs over the opposite shoulder. A clavicle brace is sized on chest circumference and sits like a figure-of-eight across the back and over both shoulders.",
-        "Lumbar belts are sized on waist circumference, measured at the navel rather than at the trouser line. The four-stay belt we stock is chosen when the person needs support while lifting or driving rather than a soft reminder to sit up."
+        "Lumbar belts are sized on waist circumference, measured at the navel rather than at the trouser line."
       ]
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "q": "Do you supply physiotherapy clinics and hospitals?",
-      "a": "Yes. We quote multi-item orders for clinics and hospitals with a stamped quotation, and we handle BR, VAT and SVAT for tenders."
+      "a": "Yes. We quote multi-item orders for clinics and hospitals with a stamped quotation."
     }
   ],
   "ctaEyebrow": "Order a support",

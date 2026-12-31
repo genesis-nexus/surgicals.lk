@@ -64,6 +64,12 @@ function waLink(p, url) {
   return `https://wa.me/${WA_COLOMBO}?text=${encodeURIComponent(`${ask}\nDelivery location: \n${url}`)}`;
 }
 
+// The part of a page that is its own content: everything but the header, footer
+// and menus it shares with the rest of the site. The sitemap date follows this,
+// so a new footer link doesn't redate every product page.
+const ownContent = html => html.slice(0, html.indexOf("<body>"))
+  + html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
+
 // ---------------------------------------------------------------- template
 function loadChrome() {
   const html = fs.readFileSync(path.join(DOCS, TEMPLATE), "utf8");
@@ -355,7 +361,7 @@ function updateSitemap(entries, lastmod) {
   };
   const block = [START, ...entries.map(e => `  <url>
     <loc>${e.url}</loc>
-    <lastmod>${e.changed ? lastmod : dateOf(e.page.slug)}</lastmod>
+    <lastmod>${e.contentChanged ? lastmod : dateOf(e.page.slug)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
 ${e.p.images.map(i => `    <image:image>
@@ -395,6 +401,7 @@ function main() {
     const prev = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
     e.url = out.url;
     e.changed = prev !== out.html;
+    e.contentChanged = prev === null || ownContent(prev) !== ownContent(out.html);
     if (e.changed) fs.writeFileSync(target, out.html);
   }
 
