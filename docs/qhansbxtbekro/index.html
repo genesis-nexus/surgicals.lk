@@ -208,6 +208,18 @@
   .empty-state { color: var(--ink-500); font-size: 0.82rem; text-align: center; padding: 1.5rem 0; }
   .picker-footer { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
 
+  /* ── MG catalogue picker ──────────────────────── */
+  #picker-tabs { flex: 1; }
+  .mg-select { width: 100%; padding: 0.5rem 0.6rem; margin-bottom: 0.6rem; border: 1.5px solid var(--ink-300); border-radius: var(--radius-sm); font-size: 0.8rem; font-family: inherit; background: var(--white); }
+  .mg-check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--ink-700); margin-bottom: 0.6rem; cursor: pointer; }
+  .mg-thumb { width: 44px; height: 44px; flex-shrink: 0; object-fit: contain; border-radius: var(--radius-sm); border: 1px solid var(--ink-100); background: var(--white); }
+  .mg-model { font-size: 0.7rem; color: var(--ink-500); font-family: monospace; font-weight: 600; }
+  .mg-list-price { font-size: 0.7rem; color: var(--ink-500); }
+  .mg-more { background: none; border: none; color: var(--teal-600); font-size: 0.7rem; font-family: inherit; text-decoration: underline; cursor: pointer; padding: 0 0.3rem; }
+  .mg-details { font-size: 0.75rem; color: var(--ink-700); line-height: 1.45; padding: 0.4rem 0.6rem 0.7rem; border-bottom: 1px solid var(--ink-100); }
+  .mg-details img { display: block; max-width: 100%; max-height: 180px; margin: 0 auto 0.5rem; }
+  .mg-ref { font-size: 0.66rem; line-height: 1.3; color: var(--ink-500); margin-top: 0.2rem; white-space: nowrap; }
+
   /* ── Right column ─────────────────────────────── */
   .right-col { display: flex; flex-direction: column; gap: 1.5rem; }
 
@@ -443,8 +455,13 @@
     <!-- Left: product picker -->
     <div id="product-panel">
       <div class="panel">
-        <div class="panel-header">Products</div>
-        <div class="panel-body">
+        <div class="panel-header">
+          <div class="doc-type-tabs" id="picker-tabs">
+            <button class="doc-type-tab active" data-picker="own" type="button">Products</button>
+            <button class="doc-type-tab" data-picker="mg" type="button">MG catalog</button>
+          </div>
+        </div>
+        <div class="panel-body" id="own-picker">
           <div class="search-row">
             <input type="text" id="product-search" placeholder="Search by name or SKU…">
           </div>
@@ -452,6 +469,26 @@
           <div class="product-list" id="product-list"></div>
           <div class="picker-footer">
             <button class="btn btn-outline btn-sm" id="quick-add-product-btn" type="button" style="flex:1">+ New product</button>
+          </div>
+        </div>
+        <div class="panel-body is-hidden" id="mg-picker">
+          <input type="file" id="mg-file" accept=".json,application/json" style="display:none">
+          <div id="mg-empty">
+            <div class="hint">The MG catalog isn't in this browser yet. Load your MG catalog file once, and it stays on this device. It is never uploaded, because this website's files are public.</div>
+            <button class="btn btn-teal btn-sm" id="mg-load-btn" type="button">Load MG catalog file</button>
+          </div>
+          <div id="mg-browse" class="is-hidden">
+            <div class="search-row">
+              <input type="text" id="mg-search" placeholder="Search by name or model…">
+            </div>
+            <select class="mg-select" id="mg-group" aria-label="Category"></select>
+            <label class="mg-check"><input type="checkbox" id="mg-with-picture"> Add the picture to the document</label>
+            <div class="product-list" id="mg-list"></div>
+            <div class="hint" id="mg-price-label" style="margin:0.75rem 0 0"></div>
+            <div class="picker-footer">
+              <button class="btn btn-ghost btn-sm" id="mg-replace-btn" type="button">Load a newer file</button>
+              <button class="btn btn-danger btn-sm" id="mg-remove-btn" type="button">Remove</button>
+            </div>
           </div>
         </div>
       </div>
@@ -737,6 +774,7 @@
 
 <div id="toast"></div>
 
+<script src="mg-catalog.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // ACCESS GATE — stores only a SHA-256 hash; never commit the
@@ -1222,6 +1260,7 @@ function renderItems() {
       </td>
       <td style="text-align:right">
         <input type="number" class="price-input" value="${escHtml(item.unitPrice)}" min="0" step="0.01" placeholder="0.00" data-field="unitPrice">
+        ${mgPriceNote(item)}
       </td>
       <td class="line-total">${item.unitPrice ? fmt(lineTotal(item)) : "—"}</td>
       <td style="text-align:center">
@@ -2310,6 +2349,7 @@ function initApp() {
   initSignaturePads();
   buildCatFilter();
   renderProductPicker();
+  initMgCatalog();
   bindDocTypeTabs();
   bindCollapsibles();
 
@@ -2396,6 +2436,7 @@ function initApp() {
     PRODUCTS = PRODUCTS.filter(p => (p.sku && p.sku.trim()) || (p.title && p.title.trim()));
     saveProducts();
     renderProductPicker();
+    mgRender();
     closeModal("products-modal");
     showToast("Products saved.");
   });
