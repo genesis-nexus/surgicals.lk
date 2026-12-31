@@ -218,6 +218,10 @@
   .mg-more { background: none; border: none; color: var(--teal-600); font-size: 0.7rem; font-family: inherit; text-decoration: underline; cursor: pointer; padding: 0 0.3rem; }
   .mg-details { font-size: 0.75rem; color: var(--ink-700); line-height: 1.45; padding: 0.4rem 0.6rem 0.7rem; border-bottom: 1px solid var(--ink-100); }
   .mg-details img { display: block; max-width: 100%; max-height: 180px; margin: 0 auto 0.5rem; }
+  .mg-setup { margin-top: 0.75rem; font-size: 0.76rem; color: var(--ink-700); }
+  .mg-setup summary { cursor: pointer; color: var(--teal-600); font-weight: 600; }
+  .mg-new-code { margin-top: 0.75rem; padding: 0.7rem; border: 1.5px solid var(--teal-300); border-radius: var(--radius-sm); line-height: 1.45; }
+  .mg-new-code code { display: block; margin: 0.35rem 0; font-size: 0.85rem; font-weight: 700; word-break: break-all; user-select: all; }
   .mg-ref { font-size: 0.66rem; line-height: 1.3; color: var(--ink-500); margin-top: 0.2rem; white-space: nowrap; }
 
   /* ── Right column ─────────────────────────────── */
@@ -472,11 +476,7 @@
           </div>
         </div>
         <div class="panel-body is-hidden" id="mg-picker">
-          <input type="file" id="mg-file" accept=".json,application/json" style="display:none">
-          <div id="mg-empty">
-            <div class="hint">The MG catalog isn't in this browser yet. Load your MG catalog file once, and it stays on this device. It is never uploaded, because this website's files are public.</div>
-            <button class="btn btn-teal btn-sm" id="mg-load-btn" type="button">Load MG catalog file</button>
-          </div>
+          <div class="empty-state" id="mg-loading">Loading the MG catalog…</div>
           <div id="mg-browse" class="is-hidden">
             <div class="search-row">
               <input type="text" id="mg-search" placeholder="Search by name or model…">
@@ -485,10 +485,22 @@
             <label class="mg-check"><input type="checkbox" id="mg-with-picture"> Add the picture to the document</label>
             <div class="product-list" id="mg-list"></div>
             <div class="hint" id="mg-price-label" style="margin:0.75rem 0 0"></div>
-            <div class="picker-footer">
-              <button class="btn btn-ghost btn-sm" id="mg-replace-btn" type="button">Load a newer file</button>
-              <button class="btn btn-danger btn-sm" id="mg-remove-btn" type="button">Remove</button>
+            <div class="search-row is-hidden" id="mg-code-row" style="margin:0.5rem 0 0">
+              <input type="password" id="mg-code" placeholder="Price code" autocomplete="off" aria-label="Price code">
+              <button class="btn btn-teal btn-sm" id="mg-code-btn" type="button">Show prices</button>
             </div>
+            <details class="mg-setup">
+              <summary>Price list settings</summary>
+              <div class="hint" style="margin:0.5rem 0">To add or update MG's prices, choose the private MG price file. This page locks it with a price code and downloads <strong>prices.enc.json</strong>, the only version that may go on the website.</div>
+              <input type="file" id="mg-file" accept=".json,application/json" style="display:none">
+              <button class="btn btn-outline btn-sm" id="mg-lock-btn" type="button">Lock a price file</button>
+              <button class="btn btn-danger btn-sm is-hidden" id="mg-forget-btn" type="button">Remove prices from this browser</button>
+              <div class="mg-new-code is-hidden" id="mg-new-code-box">
+                <strong>Your price code</strong>
+                <code id="mg-new-code"></code>
+                Save it in your password manager now. Staff enter it once in each browser. Nobody can recover it, and anyone who has it can read MG's prices.
+              </div>
+            </details>
           </div>
         </div>
       </div>

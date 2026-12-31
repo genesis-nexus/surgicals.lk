@@ -2,20 +2,29 @@
 // SUPPLIER CATALOGUE (MG Medicals) — search and pick for the bills page.
 //
 // This repository and the site are public, and the page's password is only
-// checked in the browser. So the catalogue file is NEVER committed or served:
-// staff load it once per browser from their own copy, and it stays in that
-// browser's IndexedDB. Do not add the file, its prices or its pictures here.
+// checked in the browser. So the catalogue is split in two:
+//   mg/catalog.json + mg/img/   names, models, specs, pictures. Public.
+//   mg/prices.enc.json          list prices and price notes, encrypted with
+//                               AES-GCM. Optional: the picker works without it.
+// The price code that opens the second file is made at random on this page and
+// is never stored in the repo. NEVER commit the plain price file.
 //
 // The supplier's list price is a reference for staff. It is kept on the line
 // item as `mgList`, is never used as the unit price, and buildDocModel() does
 // not read it, so it can't reach the PDF or DOCX.
 // ═══════════════════════════════════════════════════════════════
 const MG_FILE_TYPE = "hs-mg-catalog";
+const MG_LOCKED_TYPE = "hs-mg-prices-locked";
 const MG_DB = "hs_mg_catalog";
 const MG_PICTURE_KEY = "hs_mg_add_picture";
 const MG_MAX_ROWS = 60;
+const MG_ROUNDS = 600000;
 
-let mgCatalog = null;   // the loaded file, or null
+let mgCatalog = null;   // { groups, products } from mg/catalog.json
+let mgPrices = null;    // { label, items: { "model|name": { price, note } } }, or null
+let mgLocked = null;    // the encrypted price file, or null when the site has none
+let mgCode = null;      // the price code this browser remembers
+let mgOpened = false;   // whether mgCode opened mgLocked
 let mgQuery = "";
 let mgGroup = "";
 let mgFuse = null;
@@ -37,25 +46,63 @@ function mgStore(mode, run) {
   });
 }
 
-// ── File check ──────────────────────────────────────────────────
-// Keep only the fields the picker uses, so a wrong or altered file can't put
+const mgSave = (key, value) => mgStore("readwrite", s => (value === null ? s.delete(key) : s.put(value, key)));
+const mgLoad = key => mgStore("readonly", s => s.get(key));
+
+// ── Prices ──────────────────────────────────────────────────────
+const mgPriceKey = p => `${p.model || ""}|${p.name}`;
+
+// Keep only what the picker uses, so a wrong or altered file can't put
 // anything unexpected on the page.
-function mgCleanCatalog(raw) {
-  if (!raw || raw.type !== MG_FILE_TYPE || raw.version !== 1 || !Array.isArray(raw.products) || !raw.products.length) return null;
-  const text = v => (typeof v === "string" ? v : "");
-  const list = v => (Array.isArray(v) ? v.filter(x => typeof x === "string") : []);
-  const groups = list(raw.groups);
-  const products = raw.products.filter(p => p && text(p.name)).map(p => ({
-    model: text(p.model), name: text(p.name),
-    group: groups[p.group] || "Other",
-    price: typeof p.price === "number" && p.price > 0 ? p.price : null,
-    dims: text(p.dims), material: text(p.material), sizes: text(p.sizes),
-    features: list(p.features), included: list(p.included), optional: list(p.optional),
-    note: text(p.note), words: text(p.words),
-    image: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.image) ? p.image : null,
-    w: Number(p.w) || 0, h: Number(p.h) || 0,
-  }));
-  return products.length ? { priceLabel: text(raw.priceLabel) || "MG list price, without VAT", groups, products } : null;
+function mgCleanPrices(raw) {
+  if (!raw || raw.type !== MG_FILE_TYPE || raw.version !== 1 || !Array.isArray(raw.products)) return null;
+  const items = {};
+  let count = 0;
+  raw.products.forEach(p => {
+    if (!p || typeof p.name !== "string") return;
+    const price = typeof p.price === "number" && p.price > 0 ? p.price : null;
+    const note = typeof p.note === "string" ? p.note : "";
+    if (price) count++;
+    if (price || note) items[mgPriceKey(p)] = { price, note };
+  });
+  const label = typeof raw.priceLabel === "string" && raw.priceLabel ? raw.priceLabel : "MG list price, without VAT";
+  return count ? { label, items } : null;
+}
+
+const mgPriceOf = p => (mgPrices && mgPrices.items[mgPriceKey(p)]) || { price: null, note: "" };
+
+// 25 random characters (125 bits), without the look-alikes I, L, O and U.
+const MG_LETTERS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function mgNewCode() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(25)), b => MG_LETTERS[b & 31]).join("").replace(/(.{5})(?=.)/g, "$1-");
+}
+const mgTidyCode = c => String(c || "").toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "");
+
+const mgToB64 = bytes => { let s = ""; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s); };
+const mgFromB64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+
+async function mgDeriveKey(code, salt, rounds) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(mgTidyCode(code)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: rounds }, base,
+    { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+
+async function mgLock(prices, code) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await mgDeriveKey(code, salt, MG_ROUNDS);
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(prices)));
+  return { type: MG_LOCKED_TYPE, version: 1, rounds: MG_ROUNDS, salt: mgToB64(salt), iv: mgToB64(iv), data: mgToB64(new Uint8Array(data)) };
+}
+
+// The prices, or null when the code doesn't open the file.
+async function mgUnlock(locked, code) {
+  try {
+    const key = await mgDeriveKey(code, mgFromB64(locked.salt), locked.rounds);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: mgFromB64(locked.iv) }, key, mgFromB64(locked.data));
+    const prices = JSON.parse(new TextDecoder().decode(plain));
+    return prices && prices.items ? prices : null;
+  } catch (e) { return null; }
 }
 
 const mgKey = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -63,11 +110,9 @@ const mgPlain = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").t
 
 function mgUse(catalog) {
   mgCatalog = catalog;
-  mgOpen = null;
-  mgGroup = "";
-  mgFuse = null;
-  if (!catalog) return;
   catalog.products.forEach(p => {
+    p.group = catalog.groups[p.group] || "Other";
+    p.src = p.picture ? `mg/img/${encodeURIComponent(p.id)}.jpg` : null;
     p.key = mgKey(p.model);
     p.hay = " " + mgPlain([p.model, p.name, p.group, p.material, p.words].join(" "));
   });
@@ -105,23 +150,33 @@ function mgOwnPrice(p) {
 
 // ── Picker ──────────────────────────────────────────────────────
 function mgRender() {
-  const has = !!mgCatalog;
-  document.getElementById("mg-empty").classList.toggle("is-hidden", has);
-  document.getElementById("mg-browse").classList.toggle("is-hidden", !has);
-  if (!has) return;
+  document.getElementById("mg-loading").classList.toggle("is-hidden", !!mgCatalog);
+  document.getElementById("mg-browse").classList.toggle("is-hidden", !mgCatalog);
+  if (!mgCatalog) return;
   const sel = document.getElementById("mg-group");
   sel.innerHTML = `<option value="">All ${mgCatalog.products.length} products</option>` +
     mgCatalog.groups.map(g => `<option value="${escHtml(g)}"${g === mgGroup ? " selected" : ""}>${escHtml(g)}</option>`).join("");
-  document.getElementById("mg-price-label").textContent = `${mgCatalog.priceLabel}. For your reference only: it never prints on a document.`;
+  mgRenderPriceBox();
   mgRenderList();
 }
 
+function mgRenderPriceBox() {
+  const show = (id, on) => document.getElementById(id).classList.toggle("is-hidden", !on);
+  document.getElementById("mg-price-label").textContent = mgPrices
+    ? `${mgPrices.label}. For your reference only: it never prints on a document.`
+    : mgLocked ? "MG's prices are locked. Enter the price code once and this browser remembers it."
+               : "MG's prices aren't on this page yet. Products, specs and pictures are.";
+  show("mg-code-row", !!mgLocked && !mgOpened);
+  show("mg-forget-btn", !!mgPrices);
+}
+
 function mgDetails(p) {
+  const { note } = mgPriceOf(p);
   const row = (label, v) => v && v.length ? `<div><strong>${label}:</strong> ${escHtml(Array.isArray(v) ? v.join("; ") : v)}</div>` : "";
   return `<div class="mg-details">
-    ${p.image ? `<img src="${p.image}" alt="">` : ""}
+    ${p.src ? `<img src="${p.src}" alt="">` : ""}
     ${row("Size", p.dims || p.sizes)}${row("Material", p.material)}${row("Features", p.features)}
-    ${row("Included", p.included)}${row("Optional", p.optional)}${row("Check", p.note)}
+    ${row("Included", p.included)}${row("Optional", p.optional)}${row("Check", note)}
   </div>`;
 }
 
@@ -133,14 +188,15 @@ function mgRenderList() {
   wrap.innerHTML = found.slice(0, MG_MAX_ROWS).map(p => {
     const i = mgCatalog.products.indexOf(p);
     const own = mgOwnPrice(p);
+    const { price } = mgPriceOf(p);
     return `
     <div class="product-item" data-mg="${i}">
-      ${p.image ? `<img class="mg-thumb" src="${p.image}" alt="" loading="lazy">` : `<span class="mg-thumb"></span>`}
+      ${p.src ? `<img class="mg-thumb" src="${p.src}" alt="" loading="lazy">` : `<span class="mg-thumb"></span>`}
       <span class="pinfo">
         <span class="name">${escHtml(p.name)}</span><br>
         <span class="mg-model">${escHtml(p.model || p.group)}</span>
         <button class="mg-more" data-mgmore="${i}" type="button">${mgOpen === i ? "Hide" : "Details"}</button><br>
-        <span class="mg-list-price">${p.price ? `MG list LKR ${fmt(p.price)}` : "no MG list price"}</span>
+        ${mgPrices ? `<span class="mg-list-price">${price ? `MG list LKR ${fmt(price)}` : "no MG list price"}</span>` : ""}
         ${own ? `<br><span class="price">Your price LKR ${fmt(own)}</span>` : ""}
       </span>
       <button class="add-btn" data-mgadd="${i}" title="Add to document" type="button">+</button>
@@ -148,16 +204,31 @@ function mgRenderList() {
   }).join("") + (more > 0 ? `<div class="empty-state">${more} more. Type a name or model to narrow the list.</div>` : "");
 }
 
-function mgAdd(i) {
+// The picture as a data: URL, which is what the exporters need.
+async function mgPicture(p) {
+  try {
+    const resp = await fetch(p.src);
+    if (!resp.ok) return null;
+    const blob = await resp.blob();
+    return await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (e) { return null; }
+}
+
+async function mgAdd(i) {
   const p = mgCatalog && mgCatalog.products[i];
   if (!p) return;
   const own = mgOwnPrice(p);
-  const picture = p.image && document.getElementById("mg-with-picture").checked;
+  const picture = p.src && document.getElementById("mg-with-picture").checked ? await mgPicture(p) : null;
   lineItems.push({
     id: newItemId(), sku: p.model, description: p.name, manufacturer: "", warranty: "", qty: 1,
     unitPrice: own ? String(own) : "",
-    image: picture ? p.image : null, imageW: picture ? p.w : 0, imageH: picture ? p.h : 0, imageSize: "medium",
-    excludeTotal: false, fromMg: true, mgList: p.price,
+    image: picture, imageW: picture ? p.w : 0, imageH: picture ? p.h : 0, imageSize: "medium",
+    excludeTotal: false, fromMg: true, mgList: mgPriceOf(p).price,
   });
   renderItems();
   showToast(own ? `"${p.name}" added at your price` : `"${p.name}" added. Enter your selling price.`);
@@ -165,22 +236,82 @@ function mgAdd(i) {
 
 // Shown under the unit price of a picked line, on this page only.
 function mgPriceNote(item) {
-  if (!item.fromMg) return "";
-  return `<div class="mg-ref" title="Supplier's price, for reference. Not printed on the document.">${
-    item.mgList ? `MG list ${fmt(item.mgList)}<br>without VAT, not printed` : "No MG list price"}</div>`;
+  if (!item.fromMg || !item.mgList) return "";
+  return `<div class="mg-ref" title="Supplier's price, for reference. Not printed on the document.">MG list ${fmt(item.mgList)}<br>without VAT, not printed</div>`;
 }
 
-// ── Load / remove ───────────────────────────────────────────────
-async function mgLoadFile(file) {
-  let catalog = null;
-  try { catalog = mgCleanCatalog(JSON.parse(await file.text())); } catch (e) { /* not JSON */ }
-  if (!catalog) { showToast("That isn't the MG catalog file."); return; }
-  let saved = true;
-  try { await mgStore("readwrite", s => s.put(catalog, "catalog")); } catch (e) { saved = false; }
-  mgUse(catalog);
+// ── Price code and price file ───────────────────────────────────
+async function mgEnterCode() {
+  const input = document.getElementById("mg-code");
+  const code = mgTidyCode(input.value);
+  if (!code) return;
+  const prices = await mgUnlock(mgLocked, code);
+  if (!prices) { showToast("That price code doesn't open MG's prices. Check it and try again."); return; }
+  input.value = "";
+  mgPrices = prices;
+  mgCode = code;
+  mgOpened = true;
+  try { await mgSave("code", code); await mgSave("prices", null); } catch (e) { /* asked again next time */ }
   mgRender();
-  showToast(saved ? `MG catalog loaded: ${catalog.products.length} products.`
-                  : "MG catalog loaded, but this browser couldn't keep it. Load it again next time.", 4000);
+  showToast("MG's prices are open in this browser.");
+}
+
+// Lock a plain price file for the website. Nothing is uploaded: the locked
+// file downloads here, and is then committed as mg/prices.enc.json.
+async function mgLockFile(file) {
+  let prices = null;
+  try { prices = mgCleanPrices(JSON.parse(await file.text())); } catch (e) { /* not JSON */ }
+  if (!prices) { showToast("That isn't the MG price file."); return; }
+  // Keep the code for a new price list, unless it isn't the one the site uses.
+  const known = mgCode && (!mgLocked || mgOpened) ? mgCode : null;
+  const code = known ? known.replace(/(.{5})(?=.)/g, "$1-") : mgNewCode();
+  const locked = await mgLock(prices, code);
+  mgPrices = prices;
+  mgCode = mgTidyCode(code);
+  try { await mgSave("code", mgCode); await mgSave("prices", prices); } catch (e) { /* this visit only */ }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(locked)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "prices.enc.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  document.getElementById("mg-new-code").textContent = code;
+  document.getElementById("mg-new-code-box").classList.remove("is-hidden");
+  mgRender();
+}
+
+async function mgForget() {
+  if (!confirm("Remove MG's prices and the price code from this browser?")) return;
+  try { await mgSave("code", null); await mgSave("prices", null); }
+  catch (e) { showToast("Could not remove the prices."); return; }
+  mgPrices = null;
+  mgCode = null;
+  mgOpened = false;
+  document.getElementById("mg-new-code").textContent = "";
+  document.getElementById("mg-new-code-box").classList.add("is-hidden");
+  mgRender();
+  showToast("MG's prices removed from this browser.");
+}
+
+async function mgFindPrices() {
+  try {
+    const resp = await fetch("mg/prices.enc.json", { cache: "no-cache" });
+    const locked = resp.ok ? await resp.json() : null;
+    if (locked && locked.type === MG_LOCKED_TYPE && locked.version === 1) mgLocked = locked;
+  } catch (e) { /* none on the site, or offline */ }
+  try {
+    mgCode = (await mgLoad("code")) || null;
+    if (mgLocked && mgCode) mgPrices = await mgUnlock(mgLocked, mgCode);
+    mgOpened = !!mgPrices;
+    if (!mgPrices) mgPrices = (await mgLoad("prices")) || null;
+    // The first version of this tab kept a whole catalogue file here.
+    const old = await mgLoad("catalog");
+    if (old) {
+      if (!mgPrices) {
+        mgPrices = mgCleanPrices({ ...old, type: MG_FILE_TYPE, version: 1 });
+        if (mgPrices) await mgSave("prices", mgPrices);
+      }
+      await mgSave("catalog", null);
+    }
+  } catch (e) { /* storage blocked */ }
 }
 
 function mgShowTab(tab) {
@@ -214,23 +345,26 @@ async function initMgCatalog() {
   pic.checked = localStorage.getItem(MG_PICTURE_KEY) !== "0";
   pic.addEventListener("change", () => { try { localStorage.setItem(MG_PICTURE_KEY, pic.checked ? "1" : "0"); } catch (e) {} });
 
+  $("mg-code-btn").addEventListener("click", mgEnterCode);
+  $("mg-code").addEventListener("keydown", e => { if (e.key === "Enter") mgEnterCode(); });
+  $("mg-forget-btn").addEventListener("click", mgForget);
   const input = $("mg-file");
-  $("mg-load-btn").addEventListener("click", () => input.click());
-  $("mg-replace-btn").addEventListener("click", () => input.click());
+  $("mg-lock-btn").addEventListener("click", () => input.click());
   input.addEventListener("change", async () => {
     const file = input.files[0];
-    if (file) await mgLoadFile(file);
+    if (file) await mgLockFile(file);
     input.value = "";
   });
-  $("mg-remove-btn").addEventListener("click", async () => {
-    if (!confirm("Remove the MG catalog from this browser? You can load the file again later.")) return;
-    try { await mgStore("readwrite", s => s.delete("catalog")); }
-    catch (e) { showToast("Could not remove the MG catalog."); return; }
-    mgUse(null);
-    mgRender();
-    showToast("MG catalog removed from this browser.");
-  });
 
-  try { mgUse((await mgStore("readonly", s => s.get("catalog"))) || null); } catch (e) { /* storage blocked: load per visit */ }
+  try {
+    const resp = await fetch("mg/catalog.json", { cache: "no-cache" });
+    if (!resp.ok) throw new Error(resp.status);
+    mgUse(await resp.json());
+  } catch (e) {
+    $("mg-loading").textContent = "The MG catalog couldn't load. Check your connection and reload the page.";
+    return;
+  }
+  mgRender();
+  await mgFindPrices();
   mgRender();
 }
