@@ -1,0 +1,98 @@
+{
+  "slug": "diagnostics-sri-lanka",
+  "crumb": "Diagnostics & monitoring",
+  "eyebrow": "Diagnostic devices",
+  "h1": "Blood pressure monitors, glucometers and diagnostic devices in Sri Lanka",
+  "title": "BP Monitors & Diagnostic Devices in Sri Lanka | Glucometers",
+  "description": "Blood pressure monitors, blood glucose meters, infrared thermometers, pulse oximeters, stethoscopes and pediatric BP cuffs from our Galle showroom, delivered island-wide.",
+  "lede": "The devices a home, clinic or ward actually uses day to day, with notes on what to check before you buy one.",
+  "waText": "Hi, I'd like a price for a diagnostic device (BP monitor, glucometer, thermometer or oximeter).",
+  "itemListName": "Diagnostic devices available from Hettiarachchi Surgicals",
+  "groups": [
+    {
+      "id": "monitoring",
+      "eyebrow": "Blood pressure & glucose",
+      "h2": "Blood pressure monitors, glucometers and cuffs",
+      "subtitle": "Upper-arm monitors, a pediatric cuff and three glucose meter families. Ask on WhatsApp for the current price.",
+      "skus": [
+        "DM01",
+        "DM04",
+        "DM08"
+      ],
+      "shorts": {
+        "DM01": "Upper-arm digital monitor",
+        "DM04": "FreeStyle Optium, Accu-Chek Active, VivaChek Ino",
+        "DM08": "Child-size cuff, 13.8–21.5 cm limb circumference"
+      }
+    },
+    {
+      "id": "screening",
+      "eyebrow": "Thermometers, oximeters & stethoscopes",
+      "h2": "Thermometers, pulse oximeters and stethoscopes",
+      "subtitle": "For fever screening, oxygen saturation checks at home, and everyday clinical examination.",
+      "skus": [
+        "DM02",
+        "DM07",
+        "DM03"
+      ],
+      "shorts": {
+        "DM02": "Non-contact forehead reading",
+        "DM07": "Fingertip SpO2 and pulse",
+        "DM03": "Littmann Classic III, for clinicians"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "eyebrow": "Before you buy",
+      "h2": "The three things worth checking on any home monitor",
+      "paragraphs": [
+        "Cuff size comes first. A blood pressure cuff that is too small for the arm reads high, and one that is too large reads low, so the reading can be wrong even when the device is working perfectly. Measure the upper-arm circumference before choosing. The pediatric cuff (DM08) is a child-size cuff for a limb circumference of 13.8 to 21.5 cm.",
+        "Consumables come second. A glucose meter is only as useful as the test strips you can keep buying for it, so it is worth confirming strips for the exact model before you commit. Send us the brand and model you are considering, or the meter you already own, and we will confirm what is available and at what price.",
+        "The third is who reads the result. A home monitor is for tracking a trend between appointments; the numbers are only useful if the same device, the same arm and roughly the same time of day are used each time. For a clinic, a stethoscope and a sphygmomanometer remain the fallback when a battery device reads oddly."
+      ]
+    },
+    {
+      "eyebrow": "Choosing a glucometer",
+      "h2": "Which glucose meter to buy",
+      "paragraphs": [
+        "We list three families: FreeStyle Optium, Accu-Chek Active and VivaChek Ino. Ask which is in stock. For someone who tests several times a day, compare the cost of the strips as well as the meter.",
+        "If a family member already tests with one of these, staying with the same family means the strips and the technique carry over. Tell us which one on WhatsApp and we will quote the meter and the strips together."
+      ]
+    },
+    {
+      "eyebrow": "Clinics & wards",
+      "h2": "Buying for a clinic rather than a home",
+      "paragraphs": [
+        "For clinics, OPDs and wards we quote multi-item orders with a stamped quotation. Send one list with the quantities and we can quote mixed items in one document."
+      ]
+    }
+  ],
+  "faqHeading": "Frequently asked questions about diagnostic devices in Sri Lanka",
+  "faq": [
+    {
+      "q": "Do you deliver blood pressure monitors outside Colombo?",
+      "a": "Yes. We deliver island-wide from Galle, and orders are taken on WhatsApp from anywhere in Sri Lanka. Send the model code and your delivery location for a quotation with delivery included."
+    },
+    {
+      "q": "Which BP monitor do you recommend for home use?",
+      "a": "An upper-arm monitor is the usual choice for home use because the cuff sits at heart height and the arm is supported. Tell us the arm circumference and who will be using it, and we will confirm which monitor and cuff suit."
+    },
+    {
+      "q": "Can I buy test strips for a meter I already own?",
+      "a": "Send us the brand and model of the meter on WhatsApp and we will confirm strip availability and the current price. Strips are matched to the meter family, so the model number matters."
+    },
+    {
+      "q": "Are the devices covered by a warranty?",
+      "a": "Warranty terms differ by model. Ask about the device you are considering and we will confirm its current terms before you pay."
+    },
+    {
+      "q": "Do you supply clinics and hospitals in bulk?",
+      "a": "Yes. We quote multi-item institutional orders with a stamped quotation. Send the item list and quantities on WhatsApp."
+    }
+  ],
+  "ctaEyebrow": "Ask about a device",
+  "ctaHeading": "Tell us what you need to measure and we will quote the right device.",
+  "ctaBody": "Message us with the device, the quantity and your delivery location. We reply the same business day with the model, the price and delivery.",
+  "heroImageSku": "DM01"
+}

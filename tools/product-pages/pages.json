@@ -34,11 +34,16 @@
     },
     "mobility": {
       "label": "Mobility aid",
-      "crumbs": [],
+      "crumbs": [
+        [
+          "Mobility Aids",
+          "/mobility-aids-sri-lanka.html"
+        ]
+      ],
       "guide": "Not sure which mobility aid suits? Tell us the user's height, weight and needs on WhatsApp and we'll recommend one.",
       "guideLink": [
-        "See our wheelchairs",
-        "/wheelchairs-sri-lanka.html"
+        "See all mobility aids",
+        "/mobility-aids-sri-lanka.html"
       ],
       "otherHeading": "Other mobility aids"
     },
@@ -78,31 +83,46 @@
     },
     "diagnostics": {
       "label": "Diagnostic device",
-      "crumbs": [],
+      "crumbs": [
+        [
+          "Diagnostics & Monitoring",
+          "/diagnostics-sri-lanka.html"
+        ]
+      ],
       "guide": "Brands and stock change, so ask on WhatsApp for what we have in now and the current price.",
       "guideLink": [
-        "Browse the full catalog",
-        "/#products"
+        "See all diagnostic devices",
+        "/diagnostics-sri-lanka.html"
       ],
       "otherHeading": "Other diagnostic devices"
     },
     "supports": {
       "label": "Support and brace",
-      "crumbs": [],
+      "crumbs": [
+        [
+          "Supports & Braces",
+          "/supports-braces-sri-lanka.html"
+        ]
+      ],
       "guide": "Sizes vary by product. Send the size or measurement you need on WhatsApp and we'll confirm the right fit.",
       "guideLink": [
-        "Browse the full catalog",
-        "/#products"
+        "See all supports and braces",
+        "/supports-braces-sri-lanka.html"
       ],
       "otherHeading": "Other supports and braces"
     },
     "homecare": {
       "label": "Home care product",
-      "crumbs": [],
+      "crumbs": [
+        [
+          "Home Care",
+          "/home-care-sri-lanka.html"
+        ]
+      ],
       "guide": "Ask on WhatsApp for current stock, pack sizes and the price, with delivery to your area.",
       "guideLink": [
-        "Browse the full catalog",
-        "/#products"
+        "See all home-care supplies",
+        "/home-care-sri-lanka.html"
       ],
       "otherHeading": "Other home care products"
     },

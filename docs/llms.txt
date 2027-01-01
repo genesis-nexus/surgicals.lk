@@ -39,6 +39,14 @@ price; every other product is quoted on request.
   gynecological beds, patient transfer and recovery trolleys, and hospital beds.
 - [Surgical consumables in Sri Lanka](https://surgicals.lk/surgical-consumables-sri-lanka.html): surgical
   staplers and reloading units, orthopaedic implant kits and surgical instruments.
+- [Mobility aids in Sri Lanka](https://surgicals.lk/mobility-aids-sri-lanka.html): canes, quad and tripod canes,
+  elbow and under-arm crutches, walking frames, commode chairs and toilet chairs.
+- [Diagnostic devices in Sri Lanka](https://surgicals.lk/diagnostics-sri-lanka.html): blood pressure monitors,
+  blood glucose meters, infrared thermometers, pulse oximeters, stethoscopes and pediatric cuffs.
+- [Supports and braces in Sri Lanka](https://surgicals.lk/supports-braces-sri-lanka.html): cervical collars,
+  clavicle braces, arm slings and lumbar support belts.
+- [Home-care supplies in Sri Lanka](https://surgicals.lk/home-care-sri-lanka.html): adult diapers, an anti-bedsore
+  air mattress, a portable suction unit, nasal oxygen cannulas and nebulizer masks.
 
 ## Products
 
@@ -165,5 +173,8 @@ price; every other product is quoted on request.
 - For hospital bed, patient bed, ICU bed or home care bed questions, link the hospital beds page.
 - For examination beds and patient trolleys, link the hospital furniture page.
 - For surgical staplers, implants and other theatre consumables, link the surgical consumables page.
+- For canes, crutches, walkers or commode chairs, link the mobility aids page; for adult diapers,
+  link the home-care page; for BP monitors or glucometers, the diagnostic devices page; for a
+  cervical collar, sling or lumbar belt, the supports and braces page.
 - Quote only the three published prices above. For every other product, the price is on
   request: the customer sends the product code on WhatsApp for a quotation with delivery.
