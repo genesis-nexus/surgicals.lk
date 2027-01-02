@@ -9,6 +9,13 @@
 // Run from the repo root:  node tools/product-pages/build.js
 // It rewrites the product pages, the product links on the category pages and
 // the product block in docs/sitemap.xml. Running it twice changes nothing.
+//
+// Only pages worth a search result are offered to Google: a page is indexed when
+// its product has a catalog price, or when pages.json sets "keepIndexed": true
+// (used for unpriced pages that have already earned a click in Search Console).
+// Every other page stays live and linked for customers, but carries "noindex"
+// and is left out of the sitemap. Add a price to the catalog and rebuild, and
+// the page is indexable again.
 
 "use strict";
 const fs = require("fs");
@@ -70,6 +77,9 @@ function waLink(p, url) {
 const ownContent = html => html.slice(0, html.indexOf("<body>"))
   + html.slice(html.indexOf('<main id="main-content"'), html.indexOf("</main>"));
 
+const isPriced = p => Number.isFinite(p.price) && p.price > 0;
+const isIndexed = (page, p) => isPriced(p) || page.keepIndexed === true;
+
 // ---------------------------------------------------------------- template
 function loadChrome() {
   const html = fs.readFileSync(path.join(DOCS, TEMPLATE), "utf8");
@@ -87,7 +97,7 @@ function loadChrome() {
 function buildPage(page, p, cat, siblings, chrome) {
   const file = page.slug + ".html";
   const url = `${SITE}/${file}`;
-  const priced = Number.isFinite(p.price) && p.price > 0;
+  const priced = isPriced(p);
   const features = page.features || p.features || [];
   const img = p.images[0];
   const priceText = priced ? rs(p.price) : "Price on request";
@@ -174,7 +184,7 @@ function buildPage(page, p, cat, siblings, chrome) {
   <script src="early.js"></script>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Hettiarachchi Surgicals">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="${isIndexed(page, p) ? "index, follow, max-image-preview:large" : "noindex, follow"}">
   <meta name="theme-color" content="#FFFFFF">
 
   <meta property="og:type" content="product">
@@ -415,8 +425,9 @@ function main() {
 
   const linked = linkCategoryPages(entries);
   const index = updateCategoryIndex(entries);
-  const sitemap = updateSitemap(entries, today);
-  console.log(`pages: ${entries.length} (${entries.filter(e => e.changed).length} written)`);
+  const indexed = entries.filter(e => isIndexed(e.page, e.p));
+  const sitemap = updateSitemap(indexed, today);
+  console.log(`pages: ${entries.length} (${entries.filter(e => e.changed).length} written, ${indexed.length} indexed, ${entries.length - indexed.length} noindex)`);
   console.log(`category pages linked: ${linked.join(", ") || "none changed"}`);
   console.log(`surgical index: ${index ? "updated" : "unchanged"}`);
   console.log(`sitemap: ${sitemap ? "updated" : "unchanged"}`);
