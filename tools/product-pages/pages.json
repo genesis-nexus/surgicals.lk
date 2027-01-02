@@ -216,6 +216,7 @@
     },
     {
       "sku": "MG1012",
+      "keepIndexed": true,
       "seoName": "Home Care Bed, Head Adjustable",
       "category": "beds",
       "slug": "head-adjustable-home-care-bed-mg1012",
@@ -243,6 +244,7 @@
     },
     {
       "sku": "MG1015",
+      "keepIndexed": true,
       "seoName": "Basic Patient Bed",
       "category": "beds",
       "slug": "basic-patient-bed-mg1015",
@@ -279,6 +281,7 @@
     },
     {
       "sku": "MG1019",
+      "keepIndexed": true,
       "seoName": "Head Adjustable Hospital Bed, Classic",
       "category": "beds",
       "slug": "head-adjustable-hospital-bed-classic-mg1019",
@@ -464,6 +467,7 @@
     },
     {
       "sku": "DM08",
+      "keepIndexed": true,
       "category": "diagnostics",
       "slug": "pediatric-bp-cuff-13-8-21-5-cm-dm08",
       "kicker": "BP cuff",
@@ -569,6 +573,7 @@
     },
     {
       "sku": "IV01",
+      "keepIndexed": true,
       "seoName": "IV Cannula 14G to 26G",
       "category": "surgical",
       "slug": "iv-cannula-14g-to-26g-with-wings-and-port-iv01",
@@ -587,6 +592,7 @@
     },
     {
       "sku": "CT02",
+      "keepIndexed": true,
       "seoName": "Latex Foley Catheter, 2-Way",
       "category": "surgical",
       "slug": "silicone-coated-latex-foley-catheter-2-way-ct02",
@@ -596,6 +602,7 @@
     },
     {
       "sku": "CT03",
+      "keepIndexed": true,
       "seoName": "Triple Lumen CVC Kit 7Fr",
       "category": "surgical",
       "slug": "triple-lumen-central-venous-catheter-kit-7fr-ct03",
@@ -641,6 +648,7 @@
     },
     {
       "sku": "RS01",
+      "keepIndexed": true,
       "seoName": "Nasal Oxygen Cannula",
       "category": "homecare",
       "slug": "nasal-oxygen-cannula-adult-and-paediatric-rs01",
@@ -732,6 +740,7 @@
     },
     {
       "sku": "MG2013A",
+      "keepIndexed": true,
       "category": "furniture",
       "slug": "examination-bed-with-cabinet-mg2013a",
       "kicker": "Examination bed",
@@ -756,6 +765,7 @@
     },
     {
       "sku": "MG4010",
+      "keepIndexed": true,
       "category": "furniture",
       "slug": "patient-transport-trolley-stainless-steel-mg4010",
       "kicker": "Patient trolley",
@@ -799,6 +809,7 @@
     },
     {
       "sku": "MG4015",
+      "keepIndexed": true,
       "category": "furniture",
       "slug": "patient-trolley-open-frame-mg4015",
       "kicker": "Patient trolley",
